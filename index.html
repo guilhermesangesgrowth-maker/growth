@@ -45,7 +45,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/guilherme-hero.jpg" imagesrcset="assets/guilherme-hero-640.jpg 640w, assets/guilherme-hero.jpg 928w" imagesizes="(min-width: 900px) clamp(380px, 34vw, 520px), min(88vw, 340px)" fetchpriority="high" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/wa-form.css" />
@@ -71,7 +73,7 @@
         "name": "GS Growth",
         "alternateName": "GS Growth Digital",
         "url": "https://gsgrowthdigital.com.br/",
-        "image": "https://gsgrowthdigital.com.br/assets/guilherme-foto.jpg",
+        "image": "https://gsgrowthdigital.com.br/assets/guilherme-hero.jpg",
         "description": "Assessoria de marketing e vendas que atua como consultoria de marketing, consultoria de vendas e operação de growth: marketing digital, social media, tráfego pago, inside sales, CRM e atendimento comercial.",
         "slogan": "Otimize a sua máquina de receita em 30 dias",
         "founder": { "@id": "https://gsgrowthdigital.com.br/#person" },
@@ -147,7 +149,7 @@
         "jobTitle": "Especialista em Growth",
         "description": "Guilherme é Especialista em Growth e já gerou mais de R$1Bi com ações de marketing e vendas para empresas.",
         "url": "https://gsgrowthdigital.com.br/#sobre",
-        "image": "https://gsgrowthdigital.com.br/assets/guilherme-foto.jpg",
+        "image": "https://gsgrowthdigital.com.br/assets/guilherme-hero.jpg",
         "worksFor": { "@id": "https://gsgrowthdigital.com.br/#organization" },
         "knowsAbout": ["Growth marketing", "Marketing digital", "Vendas", "Inside sales", "Inteligência artificial aplicada a negócios", "RevOps"],
         "sameAs": [
@@ -164,7 +166,7 @@
         "inLanguage": "pt-BR",
         "isPartOf": { "@id": "https://gsgrowthdigital.com.br/#website" },
         "about": { "@id": "https://gsgrowthdigital.com.br/#organization" },
-        "primaryImageOfPage": "https://gsgrowthdigital.com.br/assets/guilherme-foto.jpg"
+        "primaryImageOfPage": "https://gsgrowthdigital.com.br/assets/guilherme-hero.jpg"
       },
       {
         "@type": "FAQPage",
@@ -196,7 +198,7 @@
 <header class="nav" id="nav">
   <div class="nav__inner">
     <a href="#sobre" class="author-chip nav__author" aria-label="Conheça Guilherme Sanges, especialista em growth">
-      <img class="author-chip__photo" src="assets/guilherme-avatar.jpg" alt="Guilherme Sanges" width="44" height="44" decoding="async" fetchpriority="high" />
+      <img class="author-chip__photo" src="assets/guilherme-avatar.jpg" alt="Guilherme Sanges" width="44" height="44" decoding="async" />
       <span class="author-chip__text">
         <strong>Guilherme Sanges</strong>
         <small>Especialista em Growth</small>
@@ -228,10 +230,14 @@
   <!-- HERO -->
   <section class="hero" id="hero">
     <div class="hero__bg" aria-hidden="true">
-      <img class="hero__photo" src="assets/guilherme-foto.jpg" alt="" width="720" height="720" decoding="async" fetchpriority="high" />
       <div class="hero__grid"></div>
       <div class="hero__glow"></div>
     </div>
+    <img class="hero__photo" src="assets/guilherme-hero.jpg"
+         srcset="assets/guilherme-hero-640.jpg 640w, assets/guilherme-hero.jpg 928w"
+         sizes="(min-width: 900px) clamp(380px, 34vw, 520px), min(88vw, 340px)"
+         alt="Guilherme Sanges, especialista em growth, em pé, segurando um tablet e uma caneta"
+         width="928" height="1152" decoding="async" fetchpriority="high" />
     <div class="hero__content">
       <p class="eyebrow">método máquina de vendas</p>
       <h1 class="hero__title hero__title--long">
@@ -579,11 +585,18 @@
   </section>
 
   <!-- DOBRA 6 — SOBRE MIM -->
-  <section class="deck deck--light" id="sobre">
+  <section class="deck deck--photo" id="sobre" aria-labelledby="sobreTitle">
+    <div class="about__bg">
+      <img src="assets/guilherme-sobre.jpg"
+           srcset="assets/guilherme-sobre-640.jpg 640w, assets/guilherme-sobre.jpg 928w"
+           sizes="(min-width: 900px) 58vw, 100vw"
+           alt="Guilherme Sanges sentado em uma poltrona segurando um tablet e uma caneta"
+           width="928" height="1152" loading="lazy" decoding="async" />
+    </div>
     <div class="about">
       <div class="about__media">
         <p class="eyebrow eyebrow--dark">sobre mim</p>
-        <h2 class="deck__title about__name">Guilherme Sanges</h2>
+        <h2 class="deck__title about__name" id="sobreTitle">Guilherme Sanges</h2>
       </div>
       <div class="about__content">
         <p class="about__lead">

@@ -1604,3 +1604,131 @@ body.gha-s3 .wa-float { bottom: calc(92px + env(safe-area-inset-bottom)); }
 @media (prefers-reduced-motion: reduce) { .sol__track { scroll-behavior: auto; } .sol__card { transition: none; } }
 .sol__track { align-items: flex-start; }
 .sol__card .offer-card__cta { margin-top: 6px; align-self: flex-start; }
+
+/* ============ HERO: FOTO SENTADO (cartao com brilho laranja) ============ */
+.hero { padding-top: calc(64px + 16px + min(88vw, 340px) * 1.2414 + 28px); }
+.hero__photo {
+  top: 80px; width: min(88vw, 340px); height: auto; aspect-ratio: 928 / 1152;
+  border-radius: 22px; object-fit: cover;
+  -webkit-mask-image: none; mask-image: none;
+  box-shadow: 0 0 0 1px rgba(255, 107, 0, 0.35), 0 24px 70px -18px rgba(255, 107, 0, 0.45), 0 18px 40px -20px rgba(10, 10, 10, 0.6);
+}
+@media (min-width: 900px) {
+  .hero { padding-top: 120px; }
+  .hero__photo { top: 50%; left: auto; right: max(2vw, calc((100vw - 1280px) / 2)); width: clamp(380px, 34vw, 520px); transform: translateY(-46%); border-radius: 28px; }
+  .hero__content { max-width: min(760px, 54%); }
+}
+
+/* ============ SOBRE MIM: FOTO EM PE NO FUNDO + TEXTO COM CONTRASTE ============ */
+#sobre.deck--photo {
+  background: var(--black); color: var(--off-white);
+  overflow: hidden; isolation: isolate;
+  padding: 340px 20px 64px;
+}
+#sobre .about__bg { position: absolute; top: 0; left: 0; right: 0; height: 560px; z-index: -1; pointer-events: none; }
+#sobre .about__bg img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%;
+  filter: brightness(0.9) saturate(1);
+}
+#sobre .about__bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0) 0%, rgba(10, 10, 10, 0.5) 45%, var(--black) 90%);
+}
+#sobre .about { gap: 0; flex-direction: column; position: relative; }
+#sobre .about__name { color: var(--off-white); text-shadow: 0 2px 18px rgba(10, 10, 10, 0.85); }
+#sobre .eyebrow, #sobre .eyebrow--dark { color: var(--orange); }
+#sobre .about__lead { color: var(--off-white); text-shadow: 0 1px 14px rgba(10, 10, 10, 0.8); }
+#sobre .about__thesis { color: var(--off-white); text-shadow: 0 1px 14px rgba(10, 10, 10, 0.8); }
+#sobre .about__thesis strong { color: #fff; }
+#sobre .about__results-label, #sobre .stat__label { color: var(--off-white-dim); }
+#sobre .stat__value { color: var(--orange); }
+#sobre .results-grid { border-top-color: rgba(245, 243, 239, 0.22); }
+
+@media (min-width: 900px) {
+  #sobre.deck--photo { padding: 96px 20px; min-height: 640px; display: flex; align-items: center; }
+  #sobre .about { width: 100%; }
+  #sobre .about__media, #sobre .about__content { flex: none; max-width: min(560px, 50%); }
+  #sobre .about__bg { height: auto; bottom: 0; left: auto; width: 62%; }
+  #sobre .about__bg img {
+    object-position: 50% 22%; filter: brightness(0.8) saturate(0.95);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%); mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+  }
+  #sobre .about__bg::after { background: linear-gradient(90deg, var(--black) 0%, rgba(10, 10, 10, 0.55) 30%, rgba(10, 10, 10, 0) 62%), linear-gradient(0deg, var(--black) 0%, rgba(10, 10, 10, 0) 18%); }
+}
+@media (min-width: 1280px) { #sobre .about__bg { width: 58%; } }
+
+/* ============ AJUSTES: hero com degrade circular + transicao metodo -> sobre ============ */
+.hero__photo {
+  border-radius: 0; box-shadow: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+}
+@media (min-width: 900px) { .hero__photo { border-radius: 0; } }
+
+#sobre.deck--photo::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 180px; pointer-events: none;
+  background: linear-gradient(180deg, var(--off-white-deep) 0%, rgba(236, 233, 226, 0.85) 18%, rgba(236, 233, 226, 0.5) 42%, rgba(236, 233, 226, 0.18) 70%, rgba(236, 233, 226, 0) 100%);
+}
+#sobre.deck--photo { padding-top: 380px; }
+@media (min-width: 900px) { #sobre.deck--photo { padding-top: 170px; } }
+
+/* ============ HERO: foto em pe com mascara e degrade circular ============ */
+.hero__photo {
+  -webkit-mask-image: radial-gradient(closest-side, #000 58%, rgba(0,0,0,0.55) 82%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 58%, rgba(0,0,0,0.55) 82%, transparent 100%);
+}
+#sobre .about__bg img { object-position: 50% 26%; }
+
+/* ============ HERO: FOTO COMO PLANO DE FUNDO ============ */
+.hero { background: var(--black); color: var(--off-white); padding: 400px 20px 64px; justify-content: flex-start; isolation: isolate; }
+.hero__photo, .hero .hero__photo {
+  position: absolute; z-index: 0; inset: auto; top: 0; left: 0; right: 0; transform: none;
+  width: 100%; height: 600px; aspect-ratio: auto; object-fit: cover; object-position: 50% 8%;
+  border-radius: 0; box-shadow: none; filter: brightness(0.92);
+  -webkit-mask-image: none; mask-image: none;
+}
+.hero::before { /* degrade sobre a foto: legibilidade do texto */
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 600px; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(10,10,10,0.35) 0%, rgba(10,10,10,0) 22%, rgba(10,10,10,0.45) 62%, var(--black) 96%);
+}
+.hero__bg { z-index: 0; }
+.hero__glow { display: none; }
+.hero__grid { opacity: 0.25; filter: invert(1); z-index: 0; }
+.hero__content { z-index: 2; }
+.hero__title, .hero__title--long { color: var(--off-white); text-shadow: 0 2px 20px rgba(10,10,10,0.7); }
+.hero .text-orange { color: var(--orange); }
+.hero .eyebrow { color: var(--orange); }
+.hero__subtitle { color: var(--off-white); opacity: 0.92; text-shadow: 0 1px 14px rgba(10,10,10,0.8); }
+.hero .btn--text { color: var(--off-white); border-bottom-color: rgba(245,243,239,0.45); }
+.hero__stats { border-top-color: rgba(245,243,239,0.22); }
+.hero .stat__value { color: var(--orange); }
+.hero .stat__label { color: var(--off-white-dim); }
+.hero .scroll-cue { border-color: rgba(245,243,239,0.4); }
+
+@media (min-width: 900px) {
+  .hero { padding: 120px 20px 60px; justify-content: center; }
+  .hero__photo, .hero .hero__photo {
+    top: 0; bottom: 0; left: auto; right: 0; width: 64%; height: 100%; object-position: 50% 14%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
+  }
+  .hero::before { top: 0; bottom: 0; height: auto; background: linear-gradient(90deg, var(--black) 0%, rgba(10,10,10,0.6) 30%, rgba(10,10,10,0) 60%), linear-gradient(0deg, var(--black) 0%, rgba(10,10,10,0) 14%); }
+  .hero__content { max-width: min(640px, 52%); }
+}
+@media (max-width: 899px) {
+  .hero { padding-top: 420px; }
+  .hero__photo, .hero .hero__photo, .hero::before { height: 660px; }
+  .hero::before { background: linear-gradient(180deg, rgba(10,10,10,0.35) 0%, rgba(10,10,10,0) 20%, rgba(10,10,10,0.2) 45%, rgba(10,10,10,0.82) 66%, var(--black) 90%); }
+}
+.hero::before { z-index: 1; }
+
+/* ============ SOBRE MIM: texto mais abaixo + foto mais evidente ============ */
+#sobre.deck--photo { padding-top: 450px; }
+#sobre .about__bg { height: 660px; }
+#sobre .about__bg img { filter: brightness(1.05) saturate(1.02); }
+#sobre .about__bg::after { background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0.25) 50%, rgba(10,10,10,0.82) 78%, var(--black) 96%); }
+@media (min-width: 900px) {
+  #sobre.deck--photo { padding-top: 220px; padding-bottom: 110px; }
+  #sobre .about__bg { height: auto; }
+  #sobre .about__bg img { filter: brightness(1) saturate(1.02); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%); mask-image: linear-gradient(90deg, transparent 0%, #000 28%); }
+  #sobre .about__bg::after { background: linear-gradient(90deg, var(--black) 0%, rgba(10,10,10,0.4) 26%, rgba(10,10,10,0) 52%), linear-gradient(0deg, var(--black) 0%, rgba(10,10,10,0) 14%); }
+}

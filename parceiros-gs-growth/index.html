@@ -24,7 +24,8 @@
 <meta name="description" content="Programa de Parceiros GS Growth: empresas com serviços complementares colaborando em projetos de growth, com até R$15 mil de comissão por indicação.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
 <style>
 /* Layout: mesmo sistema do gsgrowthdigital.com.br (css/fonts.css + css/styles.css publicados ao lado). Aqui só os blocos novos da página de parceiros, nos tokens do site. Visual claro de propósito, igual ao site. */
 :root{ color-scheme:light }
@@ -111,7 +112,7 @@ body{ background:var(--off-white, #f5f3ef); color:var(--black, #0a0a0a) }
 <header class="nav" id="nav">
   <div class="nav__inner">
     <a href="#sobre" class="author-chip nav__author" aria-label="Conheça Guilherme Sanges, especialista em growth">
-      <img class="author-chip__photo" src="../assets/guilherme-avatar.jpg" alt="Guilherme Sanges" width="44" height="44">
+      <img class="author-chip__photo" src="../assets/guilherme-avatar.jpg" alt="Guilherme Sanges" width="44" height="44" decoding="async">
       <span class="author-chip__text"><strong>Guilherme Sanges</strong><small>Especialista em Growth</small></span>
     </a>
     <nav class="nav__links" aria-label="Seções">
@@ -137,10 +138,10 @@ body{ background:var(--off-white, #f5f3ef); color:var(--black, #0a0a0a) }
   <!-- DOBRA 1 · O PROGRAMA (hero) -->
   <section class="hero" id="hero">
     <div class="hero__bg" aria-hidden="true">
-      <img class="hero__photo" src="../assets/guilherme-foto.jpg" alt="" width="720" height="720">
       <div class="hero__grid"></div>
       <div class="hero__glow"></div>
     </div>
+    <img class="hero__photo" src="../assets/guilherme-hero.jpg" srcset="../assets/guilherme-hero-640.jpg 640w, ../assets/guilherme-hero.jpg 928w" sizes="(min-width: 900px) clamp(380px, 34vw, 520px), min(88vw, 340px)" alt="Guilherme Sanges, especialista em growth, em pé, segurando um tablet e uma caneta" width="928" height="1152" decoding="async" fetchpriority="high">
     <div class="hero__content">
       <p class="eyebrow">programa de parceiros</p>
       <h1 class="hero__title hero__title--long">Vamos crescer juntos. <span class="text-orange">Até R$15 mil</span> de comissão por indicação</h1>
@@ -287,10 +288,10 @@ body{ background:var(--off-white, #f5f3ef); color:var(--black, #0a0a0a) }
     <div class="cases-grid">
       <article class="case-card case-card--real">
         <div class="case-carousel" role="region" aria-roledescription="carrossel" aria-label="Fotos do case Consultoria de Growth para Startups">
-          <img class="case-carousel__slide is-active" src="../assets/case-startups-1.jpg" alt="Foto do case: equipe reunida em escritório" width="900" height="900" loading="lazy">
-          <img class="case-carousel__slide" src="../assets/case-startups-2.jpg" alt="Foto do case: encontro presencial em escritório" width="900" height="900" loading="lazy">
-          <img class="case-carousel__slide case-carousel__slide--contain" src="../assets/case-startups-3.jpg" alt="Foto do case: videoconferência de evento de growth" width="900" height="506" loading="lazy">
-          <img class="case-carousel__slide case-carousel__slide--contain" src="../assets/case-startups-4.jpg" alt="Foto do case: videoconferência com participantes" width="900" height="339" loading="lazy">
+          <img class="case-carousel__slide is-active" src="../assets/case-startups-1.jpg" alt="Foto do case: equipe reunida em escritório" width="900" height="900" loading="lazy" decoding="async">
+          <img class="case-carousel__slide" src="../assets/case-startups-2.jpg" alt="Foto do case: encontro presencial em escritório" width="900" height="900" loading="lazy" decoding="async">
+          <img class="case-carousel__slide case-carousel__slide--contain" src="../assets/case-startups-3.jpg" alt="Foto do case: videoconferência de evento de growth" width="900" height="506" loading="lazy" decoding="async">
+          <img class="case-carousel__slide case-carousel__slide--contain" src="../assets/case-startups-4.jpg" alt="Foto do case: videoconferência com participantes" width="900" height="339" loading="lazy" decoding="async">
           <div class="case-carousel__dots"><button type="button" class="is-active" aria-label="Foto 1"></button><button type="button" aria-label="Foto 2"></button><button type="button" aria-label="Foto 3"></button><button type="button" aria-label="Foto 4"></button></div>
         </div>
         <span class="case-card__tag">Case 1</span>
@@ -300,8 +301,8 @@ body{ background:var(--off-white, #f5f3ef); color:var(--black, #0a0a0a) }
       </article>
       <article class="case-card case-card--real">
         <div class="case-carousel" role="region" aria-roledescription="carrossel" aria-label="Fotos do case Growth B2B para Fintech">
-          <img class="case-carousel__slide is-active" src="../assets/case-fintech-1.jpg" alt="Foto do case: participação em evento de pagamentos" width="900" height="900" loading="lazy">
-          <img class="case-carousel__slide" src="../assets/case-fintech-2.jpg" alt="Foto do case: equipe reunida em evento" width="900" height="866" loading="lazy">
+          <img class="case-carousel__slide is-active" src="../assets/case-fintech-1.jpg" alt="Foto do case: participação em evento de pagamentos" width="900" height="900" loading="lazy" decoding="async">
+          <img class="case-carousel__slide" src="../assets/case-fintech-2.jpg" alt="Foto do case: equipe reunida em evento" width="900" height="866" loading="lazy" decoding="async">
           <div class="case-carousel__dots"><button type="button" class="is-active" aria-label="Foto 1"></button><button type="button" aria-label="Foto 2"></button></div>
         </div>
         <span class="case-card__tag">Case 2</span>
@@ -311,11 +312,11 @@ body{ background:var(--off-white, #f5f3ef); color:var(--black, #0a0a0a) }
       </article>
       <article class="case-card case-card--real">
         <div class="case-carousel" role="region" aria-roledescription="carrossel" aria-label="Fotos do case Growth B2C para Rede Fitness">
-          <img class="case-carousel__slide is-active" src="../assets/case-fitness-1.jpg" alt="Foto do case: retrato em ambiente corporativo" width="750" height="1000" loading="lazy">
-          <img class="case-carousel__slide" src="../assets/case-fitness-2.jpg" alt="Foto do case: equipe reunida em academia" width="750" height="1000" loading="lazy">
-          <img class="case-carousel__slide" src="../assets/case-fitness-3.jpg" alt="Foto do case: equipe reunida em escritório" width="1000" height="1000" loading="lazy">
-          <img class="case-carousel__slide" src="../assets/case-fitness-4.jpg" alt="Foto do case: apresentação de resultados em reunião" width="750" height="1000" loading="lazy">
-          <img class="case-carousel__slide" src="../assets/case-fitness-5.jpg" alt="Foto do case: participação em evento" width="1000" height="1000" loading="lazy">
+          <img class="case-carousel__slide is-active" src="../assets/case-fitness-1.jpg" alt="Foto do case: retrato em ambiente corporativo" width="750" height="1000" loading="lazy" decoding="async">
+          <img class="case-carousel__slide" src="../assets/case-fitness-2.jpg" alt="Foto do case: equipe reunida em academia" width="750" height="1000" loading="lazy" decoding="async">
+          <img class="case-carousel__slide" src="../assets/case-fitness-3.jpg" alt="Foto do case: equipe reunida em escritório" width="1000" height="1000" loading="lazy" decoding="async">
+          <img class="case-carousel__slide" src="../assets/case-fitness-4.jpg" alt="Foto do case: apresentação de resultados em reunião" width="750" height="1000" loading="lazy" decoding="async">
+          <img class="case-carousel__slide" src="../assets/case-fitness-5.jpg" alt="Foto do case: participação em evento" width="1000" height="1000" loading="lazy" decoding="async">
           <div class="case-carousel__dots"><button type="button" class="is-active" aria-label="Foto 1"></button><button type="button" aria-label="Foto 2"></button><button type="button" aria-label="Foto 3"></button><button type="button" aria-label="Foto 4"></button><button type="button" aria-label="Foto 5"></button></div>
         </div>
         <span class="case-card__tag">Case 3</span>
@@ -325,9 +326,9 @@ body{ background:var(--off-white, #f5f3ef); color:var(--black, #0a0a0a) }
       </article>
       <article class="case-card case-card--real">
         <div class="case-carousel" role="region" aria-roledescription="carrossel" aria-label="Fotos do case Growth Para Grupo de Ensino Médico">
-          <img class="case-carousel__slide is-active" src="../assets/case-medico-1.jpg" alt="Foto do case: equipe reunida em sala de aula" width="900" height="675" loading="lazy">
-          <img class="case-carousel__slide" src="../assets/case-medico-2.jpg" alt="Foto do case: letreiro luminoso da instituição" width="900" height="900" loading="lazy">
-          <img class="case-carousel__slide" src="../assets/case-medico-3.jpg" alt="Foto do case: kit de boas-vindas da instituição" width="900" height="900" loading="lazy">
+          <img class="case-carousel__slide is-active" src="../assets/case-medico-1.jpg" alt="Foto do case: equipe reunida em sala de aula" width="900" height="675" loading="lazy" decoding="async">
+          <img class="case-carousel__slide" src="../assets/case-medico-2.jpg" alt="Foto do case: letreiro luminoso da instituição" width="900" height="900" loading="lazy" decoding="async">
+          <img class="case-carousel__slide" src="../assets/case-medico-3.jpg" alt="Foto do case: kit de boas-vindas da instituição" width="900" height="900" loading="lazy" decoding="async">
           <div class="case-carousel__dots"><button type="button" class="is-active" aria-label="Foto 1"></button><button type="button" aria-label="Foto 2"></button><button type="button" aria-label="Foto 3"></button></div>
         </div>
         <span class="case-card__tag">Case 4</span>
