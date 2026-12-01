@@ -1625,37 +1625,37 @@ body.gha-s3 .wa-float { bottom: calc(92px + env(safe-area-inset-bottom)); }
   overflow: hidden; isolation: isolate;
   padding: 340px 20px 64px;
 }
-#sobre .about__bg { position: absolute; top: 0; left: 0; right: 0; height: 560px; z-index: -1; pointer-events: none; }
-#sobre .about__bg img {
+#sobre.deck--photo .about__bg { position: absolute; top: 0; left: 0; right: 0; height: 560px; z-index: -1; pointer-events: none; }
+#sobre.deck--photo .about__bg img {
   width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%;
   filter: brightness(0.9) saturate(1);
 }
-#sobre .about__bg::after {
+#sobre.deck--photo .about__bg::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(10, 10, 10, 0) 0%, rgba(10, 10, 10, 0.5) 45%, var(--black) 90%);
 }
-#sobre .about { gap: 0; flex-direction: column; position: relative; }
-#sobre .about__name { color: var(--off-white); text-shadow: 0 2px 18px rgba(10, 10, 10, 0.85); }
-#sobre .eyebrow, #sobre .eyebrow--dark { color: var(--orange); }
-#sobre .about__lead { color: var(--off-white); text-shadow: 0 1px 14px rgba(10, 10, 10, 0.8); }
-#sobre .about__thesis { color: var(--off-white); text-shadow: 0 1px 14px rgba(10, 10, 10, 0.8); }
-#sobre .about__thesis strong { color: #fff; }
-#sobre .about__results-label, #sobre .stat__label { color: var(--off-white-dim); }
-#sobre .stat__value { color: var(--orange); }
-#sobre .results-grid { border-top-color: rgba(245, 243, 239, 0.22); }
+#sobre.deck--photo .about { gap: 0; flex-direction: column; position: relative; }
+#sobre.deck--photo .about__name { color: var(--off-white); text-shadow: 0 2px 18px rgba(10, 10, 10, 0.85); }
+#sobre.deck--photo .eyebrow, #sobre .eyebrow--dark { color: var(--orange); }
+#sobre.deck--photo .about__lead { color: var(--off-white); text-shadow: 0 1px 14px rgba(10, 10, 10, 0.8); }
+#sobre.deck--photo .about__thesis { color: var(--off-white); text-shadow: 0 1px 14px rgba(10, 10, 10, 0.8); }
+#sobre.deck--photo .about__thesis strong { color: #fff; }
+#sobre.deck--photo .about__results-label, #sobre .stat__label { color: var(--off-white-dim); }
+#sobre.deck--photo .stat__value { color: var(--orange); }
+#sobre.deck--photo .results-grid { border-top-color: rgba(245, 243, 239, 0.22); }
 
 @media (min-width: 900px) {
   #sobre.deck--photo { padding: 96px 20px; min-height: 640px; display: flex; align-items: center; }
-  #sobre .about { width: 100%; }
-  #sobre .about__media, #sobre .about__content { flex: none; max-width: min(560px, 50%); }
-  #sobre .about__bg { height: auto; bottom: 0; left: auto; width: 62%; }
-  #sobre .about__bg img {
+  #sobre.deck--photo .about { width: 100%; }
+  #sobre.deck--photo .about__media, #sobre .about__content { flex: none; max-width: min(560px, 50%); }
+  #sobre.deck--photo .about__bg { height: auto; bottom: 0; left: auto; width: 62%; }
+  #sobre.deck--photo .about__bg img {
     object-position: 50% 22%; filter: brightness(0.8) saturate(0.95);
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%); mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
   }
-  #sobre .about__bg::after { background: linear-gradient(90deg, var(--black) 0%, rgba(10, 10, 10, 0.55) 30%, rgba(10, 10, 10, 0) 62%), linear-gradient(0deg, var(--black) 0%, rgba(10, 10, 10, 0) 18%); }
+  #sobre.deck--photo .about__bg::after { background: linear-gradient(90deg, var(--black) 0%, rgba(10, 10, 10, 0.55) 30%, rgba(10, 10, 10, 0) 62%), linear-gradient(0deg, var(--black) 0%, rgba(10, 10, 10, 0) 18%); }
 }
-@media (min-width: 1280px) { #sobre .about__bg { width: 58%; } }
+@media (min-width: 1280px) { #sobre.deck--photo .about__bg { width: 58%; } }
 
 /* ============ AJUSTES: hero com degrade circular + transicao metodo -> sobre ============ */
 .hero__photo {
@@ -1677,7 +1677,7 @@ body.gha-s3 .wa-float { bottom: calc(92px + env(safe-area-inset-bottom)); }
   -webkit-mask-image: radial-gradient(closest-side, #000 58%, rgba(0,0,0,0.55) 82%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 58%, rgba(0,0,0,0.55) 82%, transparent 100%);
 }
-#sobre .about__bg img { object-position: 50% 26%; }
+#sobre.deck--photo .about__bg img { object-position: 50% 26%; }
 
 /* ============ HERO: FOTO COMO PLANO DE FUNDO ============ */
 .hero { background: var(--black); color: var(--off-white); padding: 400px 20px 64px; justify-content: flex-start; isolation: isolate; }
@@ -1723,12 +1723,12 @@ body.gha-s3 .wa-float { bottom: calc(92px + env(safe-area-inset-bottom)); }
 
 /* ============ SOBRE MIM: texto mais abaixo + foto mais evidente ============ */
 #sobre.deck--photo { padding-top: 450px; }
-#sobre .about__bg { height: 660px; }
-#sobre .about__bg img { filter: brightness(1.05) saturate(1.02); }
-#sobre .about__bg::after { background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0.25) 50%, rgba(10,10,10,0.82) 78%, var(--black) 96%); }
+#sobre.deck--photo .about__bg { height: 660px; }
+#sobre.deck--photo .about__bg img { filter: brightness(1.05) saturate(1.02); }
+#sobre.deck--photo .about__bg::after { background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0.25) 50%, rgba(10,10,10,0.82) 78%, var(--black) 96%); }
 @media (min-width: 900px) {
   #sobre.deck--photo { padding-top: 220px; padding-bottom: 110px; }
-  #sobre .about__bg { height: auto; }
-  #sobre .about__bg img { filter: brightness(1) saturate(1.02); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%); mask-image: linear-gradient(90deg, transparent 0%, #000 28%); }
-  #sobre .about__bg::after { background: linear-gradient(90deg, var(--black) 0%, rgba(10,10,10,0.4) 26%, rgba(10,10,10,0) 52%), linear-gradient(0deg, var(--black) 0%, rgba(10,10,10,0) 14%); }
+  #sobre.deck--photo .about__bg { height: auto; }
+  #sobre.deck--photo .about__bg img { filter: brightness(1) saturate(1.02); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%); mask-image: linear-gradient(90deg, transparent 0%, #000 28%); }
+  #sobre.deck--photo .about__bg::after { background: linear-gradient(90deg, var(--black) 0%, rgba(10,10,10,0.4) 26%, rgba(10,10,10,0) 52%), linear-gradient(0deg, var(--black) 0%, rgba(10,10,10,0) 14%); }
 }
