@@ -531,6 +531,33 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
 .entregas .grupo{display:flex;flex-direction:column;gap:6px}
 .entregas .sel-item{padding:8px 10px}
 
+.equipe{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.equipe[hidden]{display:none}
+.equipe h3{font-family:var(--f-display);font-size:24px;line-height:1.15;margin:0}
+.equipe .rolagem{overflow-x:auto}
+.equipe table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.equipe th,.equipe td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+.equipe th:first-child,.equipe td:first-child{text-align:left}
+.equipe thead th{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.equipe input{width:96px;text-align:right;font:inherit;border:1px solid var(--line-2);border-radius:6px;padding:4px 6px;background:var(--bg);color:var(--accent-ink);font-weight:600}
+.equipe tfoot td{font-weight:700}
+.eco{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.eco div{border:1px solid var(--line-2);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.eco strong{font-family:var(--f-display);font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.eco .hot{background:var(--accent);border-color:var(--accent);color:#0A0A0A}
+.eco .hot .label{color:#0A0A0A}
+.equipe .fontes{font-size:12px;color:var(--ink-3)}
+@media (max-width:680px){.eco{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.equipe{padding:16px}}
+
+.selo-funil{display:inline-block;padding:7px 14px;border-radius:999px;font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#0A0A0A}
+.selo-funil--scale{background:#9D00FF;color:#fff;box-shadow:0 0 18px rgba(157,0,255,.75)}
+.selo-funil[hidden]{display:none}
+.obj .equipe{margin-top:0;padding:16px;gap:12px}
+.obj .equipe h3{font-size:20px}
+.obj .equipe th,.obj .equipe td{padding:6px 6px}
+.obj .equipe input{width:78px}
+.obj .eco{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+
 /* ---------- 10. próximos passos ---------- */
 .road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;list-style:none;margin:0;padding:0}
 .road::before{content:"";position:absolute;left:10%;right:10%;top:23px;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent) 40%,var(--line-2))}
@@ -789,11 +816,10 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
         </div>
         <div class="qbox">
           <h3><span class="n">D</span>Garantia de vendas</h3>
-          <div class="field"><span class="label">Quanto pode investir em mídia por mês?</span><div class="seg" data-name="gMidia"></div></div>
-          <div class="field"><span class="label">Em quanto tempo o time responde um lead?</span><div class="seg" data-name="gResposta"></div></div>
+          <div class="field"><span class="label" id="qMidia">Consegue investir 7% da meta de receita em mídia por mês?</span><div class="seg" data-name="gMidiaMeta"></div></div>
           <div class="row2">
-            <div class="field"><span class="label">Libera dados de marketing, vendas e financeiro?</span><div class="seg" data-name="gDados"></div></div>
-            <div class="field"><span class="label">Aprova peças e páginas em até 2 dias úteis?</span><div class="seg" data-name="gAprova"></div></div>
+            <div class="field"><span class="label">Tem closer comercial?</span><div class="seg" data-name="gCloser"></div></div>
+            <div class="field"><span class="label">Compromete-se com conteúdo e outras execuções?</span><div class="seg" data-name="gComp"></div></div>
           </div>
         </div>
       </form>
@@ -984,6 +1010,21 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
           <div class="pb-track" id="pbTrack"></div>
           <p class="pb-note" id="pbNote">–</p>
         </div>
+    <div class="equipe" id="equipe">
+      <h3>Quanto custaria montar essa estrutura por conta própria</h3>
+      <div class="rolagem"><table>
+        <thead><tr><th>Função</th><th>Salário CLT/mês</th><th>Custo com encargos</th></tr></thead>
+        <tbody id="eqBody"></tbody>
+        <tfoot><tr><td>Total da equipe por mês</td><td id="eqSal">–</td><td id="eqTot">–</td></tr></tfoot>
+      </table></div>
+      <div class="eco">
+        <div><span class="label">Equipe própria/mês</span><strong id="eqProp">–</strong></div>
+        <div><span class="label" id="eqNome">GS Growth/mês</span><strong id="eqGs">–</strong></div>
+        <div class="hot"><span class="label" id="eqRotMes">Economia/mês</span><strong id="eqMes">–</strong></div>
+        <div class="hot"><span class="label" id="eqRotAno">Economia em 12 meses</span><strong id="eqAno">–</strong></div>
+      </div>
+      <p class="fontes">Estimativa com um profissional dedicado por função. Salários de referência no Brasil em 2026 (Portal Salário, Glassdoor, Vagas.com.br, Blog Pop e Contabilidade Conforme), editáveis. Encargos e provisões estimados em 1,7 vez o salário. Não inclui verba de mídia, ferramentas, recrutamento nem rescisões.</p>
+    </div>
       </div>
     </div>
   </div>
@@ -1081,7 +1122,7 @@ $("#miniFunis").innerHTML=ITENS.map((x,i)=>`<div><b>${String(i+1).padStart(2,"0"
 $("#sis").innerHTML=`<span class="orb-ring" aria-hidden="true"></span><span class="orb-ring r2" aria-hidden="true"></span><div class="orb-core"><span class="orb-pulse" aria-hidden="true"></span><small>Funil</small><b>Gerar</b><b>Converter</b><b>Monetizar</b></div>`+SIS.map((s,i)=>{const a=-90+i*360/SIS.length, r=a*Math.PI/180;return `<div class="orb-node" style="left:${50+37*Math.cos(r)}%;top:${50+37*Math.sin(r)}%"><i aria-hidden="true"></i><strong>${s[0]}</strong><span>${s[1]}</span></div>`}).join("");
 $("#miniSis").innerHTML=SIS.map(s=>`<span>${s[0]}</span>`).join("");
 
-const SEGS={mkt:["Sim","Parcial","Não"],mktQuem:["Time interno","Fornecedor","Ambos"],vendasTime:["Sim","Só o fundador","Não"],crm:["Sim","Não"],modelo:["Inside Sales","E-commerce","Híbrido"],gMidia:["R$ 5 mil ou mais","Menos de R$ 5 mil","Sem mídia"],gResposta:["Até 1 hora","No mesmo dia","Mais de 1 dia"],gDados:["Sim","Não"],gAprova:["Sim","Não"]};
+const SEGS={mkt:["Sim","Parcial","Não"],mktQuem:["Time interno","Fornecedor","Ambos"],vendasTime:["Sim","Só o fundador","Não"],crm:["Sim","Não"],modelo:["Inside Sales","E-commerce","Híbrido"],gMidiaMeta:["Sim","Não"],gCloser:["Sim","Não"],gComp:["Sim","Não"]};
 for(const [name,opts] of Object.entries(SEGS)){
   document.querySelector(`.seg[data-name="${name}"]`).innerHTML=opts.map((o,i)=>`<label><input type="radio" name="${name}" id="${name}-${i}" value="${o}"><span>${o}</span></label>`).join("");
 }
@@ -1314,7 +1355,7 @@ function marcar(sel){S.sel=ITENS.map(i=>i.id).filter(id=>sel.includes(id));save(
 function renderPlanos(){
   $("#planos").innerHTML=Object.entries(PLANOS).map(([k,p])=>`<label class="plano${k==="scale"?" destaque":""}"><input type="radio" name="plano" value="${k}"><span>${p.selo?`<em>${p.selo}</em>`:""}${p.garantia?`<em class="selo-g selo-g--${k}">Growth 30D · mais vendas em 30 dias</em>`:""}<strong>${p.nome}</strong><small>${p.resumo}</small><b>${brl(p.preco)}${p.mensal?"/mês":""}</b></span></label>`).join("");
   $$("#planos input").forEach(r=>r.addEventListener("change",()=>marcar(PLANOS[r.value].itens)));
-  $("#atalhos").innerHTML=`<span class="label">Marcar plano</span>`+Object.entries(PLANOS).map(([k,p])=>`<button type="button" class="mini-btn" data-plano="${k}">${p.nome}</button>`).join("")+`<span class="chip" id="stratN"></span>`;
+  $("#atalhos").innerHTML=`<span class="label">Marcar plano</span>`+Object.entries(PLANOS).map(([k,p])=>`<button type="button" class="mini-btn" data-plano="${k}">${p.nome}</button>`).join("")+`<span class="chip" id="stratN"></span><span class="selo-funil" id="seloFunil" hidden>Growth 30D · garantia de mais vendas em 30 dias</span>`;
   $$("[data-plano]").forEach(b=>b.addEventListener("click",()=>marcar(PLANOS[b.dataset.plano].itens)));
 }
 /* caixas dos funis e da proposta usam a mesma seleção */
@@ -1328,15 +1369,15 @@ function orcamento(){
     mensal:sel.some(id=>OPERACAO.includes(id)),
     garantia:PLANOS.growth.itens.every(id=>sel.includes(id))};
 }
+/* mídia mínima da garantia: 7% da meta de receita */
+const midiaMinima=()=>(+S.calc.meta||0)*.07;
 /* requisitos da garantia, respondidos na pré-qualificação (true = atende, false = não atende, undefined = confirmar) */
 function requisitos(){
-  const g=S.seg, r=(v,ok)=>v?ok.includes(v):undefined;
-  return [["Mídia paga a partir de R$ 5 mil por mês",r(g.gMidia,["R$ 5 mil ou mais"])],
-    ["Pessoa ou time de vendas atendendo os leads",r(g.vendasTime,["Sim","Só o fundador"])],
-    ["Leads respondidos no mesmo dia",r(g.gResposta,["Até 1 hora","No mesmo dia"])],
-    ["CRM atualizado com todas as oportunidades",g.crm==="Sim"?true:undefined],
-    ["Acesso aos dados de marketing, vendas e financeiro",r(g.gDados,["Sim"])],
-    ["Aprovação de peças e páginas em até 2 dias úteis",r(g.gAprova,["Sim"])]];
+  const g=S.seg, r=v=>v?v==="Sim":undefined, min=midiaMinima();
+  return [[min?`Mídia paga a partir de ${brl(min)} por mês (7% da meta de receita)`:"Mídia paga de 7% da meta de receita (informe a meta na calculadora)",min?r(g.gMidiaMeta):undefined],
+    ["CRM implementado",g.crm==="Sim"?true:undefined],
+    ["Closer comercial",r(g.gCloser)],
+    ["Comprometimento com a produção de conteúdo e outras execuções",r(g.gComp)]];
 }
 function renderPlano(){
   const p=orcamento(), vazio=!p.itens.length;
@@ -1357,6 +1398,11 @@ function renderPlano(){
   $$("[data-item]").forEach(c=>c.checked=p.sel.includes(c.dataset.item));
   if(foco){const c=$(`#entregas [data-item="${foco}"]`);c&&c.focus({preventScroll:true})}
   $("#garantia").hidden=!p.garantia;
+  const min=midiaMinima();
+  $("#qMidia").textContent=min?`Consegue investir ${brl(min)} em mídia por mês? (7% da meta)`:"Consegue investir 7% da meta de receita em mídia por mês?";
+  const selo=$("#seloFunil");
+  selo.hidden=!p.garantia;
+  selo.className="selo-funil"+(p.k==="scale"?" selo-funil--scale":"");
   const rq=requisitos(), ok=rq.filter(x=>x[1]===true).length, no=rq.filter(x=>x[1]===false).length, falta=rq.length-ok;
   $("#reqs").innerHTML=rq.map(([t,v])=>`<li class="${v===true?"ok":v===false?"no":""}">${t}</li>`).join("");
   $("#gStatus").textContent=no?`Garantia indisponível: ajustar ${no} ${no===1?"requisito":"requisitos"}.`:falta?`Falta confirmar ${falta} ${falta===1?"requisito":"requisitos"}.`:"Cliente atende todos os requisitos.";
@@ -1367,8 +1413,32 @@ function renderPlano(){
   $("#passo5").textContent=p.mensal?"Operação mensal em execução":"Diagnóstico, planejamento e encontros";
   return p;
 }
+/* equipe própria: função equivalente a cada item e salário bruto de referência (editável na tabela) */
+const FUNCOES={mkt:["Analista de marketing",4990],social:["Social media",2917],conteudo:["Designer e editor de vídeo",3934],growth:["Analista de growth",6742],
+  trafego:["Gestor de tráfego",4500],crm:["Analista de CRM",4700],comercial:["Coordenador comercial",4700],prevendas:["SDR (pré-vendas)",2910]};
+const ENCARGOS=1.7;
+const salario=id=>S.sal&&isFinite(S.sal[id])?S.sal[id]:FUNCOES[id][1];
+function renderEquipe(p){
+  /* só faz sentido comparar equipe mensal com proposta mensal */
+  $("#equipe").hidden=!p.mensal;
+  if(!p.mensal)return;
+  $("#eqBody").innerHTML=p.itens.map(i=>`<tr><td>${FUNCOES[i.id][0]}</td><td><input type="number" min="0" step="100" inputmode="numeric" data-sal="${i.id}" value="${salario(i.id)}" aria-label="Salário de ${FUNCOES[i.id][0]}"></td><td data-custo="${i.id}"></td></tr>`).join("");
+  somarEquipe(p);
+}
+function somarEquipe(p){
+  let sal=0;
+  p.itens.forEach(i=>{const v=salario(i.id);sal+=v;$(`[data-custo="${i.id}"]`).textContent=brl(v*ENCARGOS)});
+  const prop=sal*ENCARGOS, dif=prop-p.preco;
+  $("#eqSal").textContent=brl(sal);$("#eqTot").textContent=$("#eqProp").textContent=brl(prop);
+  $("#eqNome").textContent=`${p.k?p.nome:"Proposta GS"}/mês`;$("#eqGs").textContent=brl(p.preco);
+  $("#eqRotMes").textContent=dif<0?"Diferença/mês":"Economia/mês";$("#eqRotAno").textContent=dif<0?"Diferença em 12 meses":"Economia em 12 meses";
+  $("#eqMes").textContent=brl(Math.abs(dif));$("#eqAno").textContent=brl(Math.abs(dif)*12);
+}
+document.addEventListener("input",e=>{const id=e.target.dataset&&e.target.dataset.sal;if(!id)return;
+  const v=parseFloat(e.target.value);S.sal=S.sal||{};if(isFinite(v)&&v>=0)S.sal[id]=v;else delete S.sal[id];save();somarEquipe(orcamento())});
 function renderInv(){
   const p=renderPlano(), PRICE=p.preco, nomeInv=p.k?p.nome:"investimento";
+  renderEquipe(p);
   /* sem a operação completa não há garantia nem promessa de payback */
   $("#payback").hidden=!p.garantia;
   const m=model(), emp=(S.txt.empresa||"").trim();
