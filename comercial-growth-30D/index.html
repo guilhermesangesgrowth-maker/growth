@@ -137,6 +137,14 @@ body.presenter .nota{display:block}
 .antes li:not(.sep){white-space:nowrap}
 .antes .sep{flex:1;min-width:18px;height:1px;background:currentColor;opacity:.4;position:relative}
 .antes .sep::after{content:"";position:absolute;right:0;top:50%;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+.ik__svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;overflow:visible}
+.ik__ring{fill:var(--accent);fill-opacity:.13;stroke:rgba(10,10,10,.28);stroke-width:1.2;transition:fill-opacity .2s}
+.ik__ring:hover{fill-opacity:.24}
+.ik__area{font-family:var(--f-display);font-size:17px;fill:var(--ink);text-anchor:middle}
+.ik__n{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;fill:var(--accent-ink);text-anchor:middle}
+.ik__meet{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;fill:var(--ink);text-anchor:middle;dominant-baseline:middle;font-weight:600}
+.ik__core{fill:var(--ink)}
+.ik__corelabel{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;fill:var(--accent);text-anchor:middle;dominant-baseline:middle;font-weight:600}
 .agora-wrap{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:40px;align-items:center}
 .agora{display:block;width:100%;height:auto;overflow:visible}
 .agora .orbit{fill:none;stroke:rgba(10,10,10,.16);stroke-dasharray:2 6}
@@ -677,18 +685,41 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
       <div class="crow">
         <span class="ctag acc">Agora</span>
         <div class="agora-wrap">
-          <svg class="agora" viewBox="0 0 480 440" role="img" aria-label="Oito áreas convergem para o lucro: inteligência de mercado, marketing, growth, vendas, IA, produto, finanças e gestão">
-            <defs><marker id="agoraArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.5 1.5 L8.5 5 L1.5 8.5" fill="none" stroke="rgba(10,10,10,0.55)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-            <ellipse class="orbit" cx="240" cy="220" rx="150" ry="165"/>
-            <line class="spoke" x1="240" y1="69" x2="240" y2="156"/><circle class="dot" cx="240" cy="55" r="4.5"/><text class="lb" x="240" y="39" text-anchor="middle">Inteligência de Mercado</text>
-            <line class="spoke" x1="336.6" y1="113.7" x2="283.1" y2="172.6"/><circle class="dot" cx="346.1" cy="103.3" r="4.5"/><text class="lb" x="362.1" y="108.3" text-anchor="start">Marketing</text>
-            <line class="spoke" x1="376" y1="220" x2="304" y2="220"/><circle class="dot" cx="390" cy="220" r="4.5"/><text class="lb" x="406" y="225" text-anchor="start">Growth</text>
-            <line class="spoke" x1="336.6" y1="326.3" x2="283.1" y2="267.4"/><circle class="dot" cx="346.1" cy="336.7" r="4.5"/><text class="lb" x="362.1" y="341.7" text-anchor="start">Vendas</text>
-            <line class="spoke" x1="240" y1="371" x2="240" y2="284"/><circle class="dot" cx="240" cy="385" r="4.5"/><text class="lb" x="240" y="411" text-anchor="middle">IA</text>
-            <line class="spoke" x1="143.4" y1="326.3" x2="196.9" y2="267.4"/><circle class="dot" cx="133.9" cy="336.7" r="4.5"/><text class="lb" x="117.9" y="341.7" text-anchor="end">Produto</text>
-            <line class="spoke" x1="104" y1="220" x2="176" y2="220"/><circle class="dot" cx="90" cy="220" r="4.5"/><text class="lb" x="74" y="225" text-anchor="end">Finanças</text>
-            <line class="spoke" x1="143.4" y1="113.7" x2="196.9" y2="172.6"/><circle class="dot" cx="133.9" cy="103.3" r="4.5"/><text class="lb" x="117.9" y="108.3" text-anchor="end">Gestão</text>
-            <circle class="pulse" cx="240" cy="220" r="46"/><circle class="core" cx="240" cy="220" r="46"/><text class="corelb" x="240" y="220">Lucro</text>
+          <svg class="ik__svg" viewBox="0 0 480 480" role="img" aria-labelledby="ikAgoraTitle ikAgoraDesc">
+          <title id="ikAgoraTitle">Diagrama Máquina de Receita</title>
+          <desc id="ikAgoraDesc">Quatro círculos sobrepostos: Posicionamento e mercado, Negócio e monetização, Vendas e Canais de aquisição. Os encontros formam Oferta, Margem, Conversão e Demanda. No centro, a Máquina de Receita.</desc>
+          <g class="ik__rings">
+          <circle class="ik__ring" cx="240" cy="158" r="132"/>
+          <circle class="ik__ring" cx="322" cy="240" r="132"/>
+          <circle class="ik__ring" cx="240" cy="322" r="132"/>
+          <circle class="ik__ring" cx="158" cy="240" r="132"/>
+          </g>
+          <!-- áreas (círculos) -->
+          <text class="ik__n" x="240" y="56">01</text>
+          <text class="ik__area" x="240" y="76">Posicionamento</text>
+          <text class="ik__area" x="240" y="94">e mercado</text>
+          
+          <text class="ik__n" x="412" y="222">02</text>
+          <text class="ik__area" x="412" y="242">Negócio e</text>
+          <text class="ik__area" x="412" y="260">monetização</text>
+          
+          <text class="ik__n" x="240" y="388">03</text>
+          <text class="ik__area" x="240" y="408">Vendas</text>
+          
+          <text class="ik__n" x="68" y="222">04</text>
+          <text class="ik__area" x="68" y="242">Canais de</text>
+          <text class="ik__area" x="68" y="260">aquisição</text>
+          
+          <!-- encontros entre áreas vizinhas -->
+          <text class="ik__meet" x="318" y="162">Oferta</text>
+          <text class="ik__meet" x="318" y="326">Margem</text>
+          <text class="ik__meet" x="162" y="326">Conversão</text>
+          <text class="ik__meet" x="162" y="162">Demanda</text>
+          
+          <!-- centro -->
+          <circle class="ik__core" cx="240" cy="240" r="52"/>
+          <text class="ik__corelabel" x="240" y="236">Máquina</text>
+          <text class="ik__corelabel" x="240" y="252">de receita</text>
           </svg>
           <div class="take"><i>“</i><p>Posts e leads não pagam a sua conta. Em 2026 empresas geram lucro com um sistema de growth.</p></div>
         </div>
