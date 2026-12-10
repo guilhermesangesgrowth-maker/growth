@@ -1749,3 +1749,15 @@ body.gha-s3 .wa-float { bottom: calc(92px + env(safe-area-inset-bottom)); }
 .sol .offer-card--orange { border-color: var(--neon); box-shadow: 0 0 0 1px var(--neon), 0 0 22px rgba(157, 0, 255, .35); }
 .sol .offer-card--orange .offer-card__list li::before { color: var(--neon); font-weight: 700; }
 .sol__dots button[aria-controls="sol-scale"][aria-selected="true"] { background: var(--neon); }
+
+/* Logo GS Growth ao lado da tag do autor no header */
+.brandbar { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.brandbar__logo { height: 18px; width: auto; flex: none; }
+@media (max-width: 859px) {
+  .brandbar { gap: 12px; }
+  .brandbar__logo { height: 18px; }
+  .brandbar .author-chip { padding: 0; border: 0; gap: 0; }
+  .brandbar .author-chip__text, .brandbar .author-chip__arrow { display: none; }
+  .brandbar .author-chip__photo { width: 40px; height: 40px; }
+  .nav--open .brandbar__logo { display: none; }
+}
