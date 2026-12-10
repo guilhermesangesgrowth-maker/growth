@@ -511,6 +511,18 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
 .garantia > div > span{display:block}
 .payback[hidden],.garantia[hidden],.split[hidden]{display:none}
 
+.sel-item{display:flex;gap:10px;align-items:flex-start;cursor:pointer;border:1px solid var(--line-2);border-radius:10px;padding:12px;background:var(--card)}
+.sel-item input{margin:3px 0 0;width:17px;height:17px;flex:none;accent-color:var(--accent)}
+.sel-item strong{display:block;font-size:15px;line-height:1.25}
+.sel-item small{display:block;font-size:12.5px;color:var(--ink-2)}
+.sel-item em{display:inline-block;margin-top:4px;font-style:normal;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);font-weight:600}
+.sel-item:has(input:checked){border-color:var(--accent);background:rgba(255,107,0,.08)}
+.sel-list{display:flex;flex-direction:column;gap:8px;padding:10px}
+.atalhos{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.atalhos .mini-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#0A0A0A}
+.entregas .grupo{display:flex;flex-direction:column;gap:6px}
+.entregas .sel-item{padding:8px 10px}
+
 /* ---------- 10. próximos passos ---------- */
 .road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;list-style:none;margin:0;padding:0}
 .road::before{content:"";position:absolute;left:10%;right:10%;top:23px;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent) 40%,var(--line-2))}
@@ -763,7 +775,7 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
             <div><span>Oportunidades</span><i style="width:48%"></i><em>+15%</em></div>
             <div><span>Vendas</span><i style="width:28%"></i><em>+12%</em></div>
           </div>
-          <div class="label">8 funis</div>
+          <div class="label">8 frentes</div>
           <div class="mini-funis" id="miniFunis"></div>
           <div class="label">6 alavancas de growth</div>
           <div class="mini-sis" id="miniSis"></div>
@@ -772,7 +784,7 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
         <div class="lock">
           <svg viewBox="0 0 24 24" fill="none" stroke="#C94F00" stroke-width="1.6" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="none"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none"/></svg>
           <span class="k">Método Máquina de Receita</span>
-          <strong>8 funis + 6 alavancas de growth</strong>
+          <strong>8 frentes + 6 alavancas de growth</strong>
           <span class="cta">+Vendas em 30 dias!</span>
         </div>
       </div>
@@ -861,7 +873,7 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
       <div class="head-block">
         <div class="kicker">O método Máquina de Receita</div>
         <h2>As trends são passageiras, os fundamentos permanecem</h2>
-        <p class="lead">Empresas líderes de mercado atravessam mudanças porque têm fundamentos estabelecidos e alinhados com o cliente. O método organiza esses fundamentos em 8 funis, 6 alavancas de growth e uma governança semanal.</p>
+        <p class="lead">Empresas líderes de mercado atravessam mudanças porque têm fundamentos estabelecidos e alinhados com o cliente. O método organiza esses fundamentos em 3 funis, 6 alavancas de growth e uma governança semanal.</p>
       </div>
       <svg class="venn" viewBox="0 0 400 400" role="img" aria-label="Quatro círculos que se cruzam: Mercado, Negócio, Growth e Tecnologia, com a Máquina de Receita no centro">
         <circle class="ring" cx="200" cy="138" r="115"/><circle class="ring" cx="262" cy="200" r="115"/><circle class="ring" cx="200" cy="262" r="115"/><circle class="ring" cx="138" cy="200" r="115"/>
@@ -870,8 +882,9 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
         <text class="cl" x="200" y="197">MÁQUINA</text><text class="cl" x="200" y="210">DE RECEITA</text>
       </svg>
     </div>
-    <div class="block"><span class="label">Funis · gerar, converter e monetizar demanda</span><div class="kanban" id="funis"></div></div>
-    <div class="strat" id="strat"><div class="strat-h"><div><span class="label">Base da estratégia</span><strong>GS Growth</strong></div><div class="strat-a"><span class="chip" id="stratN">0 frentes</span></div></div><div class="strat-b" id="stratB"></div></div>
+    <div class="block"><span class="label">Funis · gerar, converter e monetizar demanda</span><div class="kanban" id="funis"></div>
+      <div class="atalhos" id="atalhos"></div>
+    </div>
     <div class="met-grid">
       <div class="block"><span class="label">6 alavancas de growth · por trás de cada execução</span><div class="orbit" id="sis"></div></div>
       <div class="block"><span class="label">Governança e processos</span>
@@ -997,60 +1010,32 @@ $$(".car").forEach(root=>{
 });
 
 /* ---------- conteúdo ---------- */
-/* funis em 3 setores (kanban): gerar, converter e monetizar demanda */
-const EOF3=["Estratégia","Oferta","Funil"];
-/* cada frente: [nome, descrição, ações (infográfico), entregáveis] */
-const KANBAN=[
+/* funis: cada item [id, nome, descrição, valor]. O valor é instrução de cálculo e não aparece na tela. */
+const FUNIS=[
   ["Gerar demanda","Atrair o público certo e encher o topo do funil.",[
-    ["Social media (conteúdo)","Conteúdo que vende: formatos que viralizam e falam direto da oferta.",
-      ["Formatos virais: advertorial, caixinha de pergunta, POV, expectativa x realidade","Abordagem da oferta em diferentes ângulos","Material rico como porta de entrada"],
-      ["6 estáticos","6 roteiros de vídeo-conversão"]],
-    ["Mídia paga","Tráfego qualificado com plano, tracking e página prontos para converter.",
-      ["Auditoria do plano de mídia","Setup de plataformas, estratégia, páginas e tracking","Otimizações gerais"],
-      ["1 página de conversão","6 criativos virais para tráfego"]],
-    ["Mídia OOH","Presença física nos lugares por onde o público certo passa.",
-      ["Escolha de praças e pontos","Criativo com chamada para ação rastreável","Leitura de impacto na busca e no tráfego"],[]],
-    ["Imprensa","Autoridade de terceiros que coloca a marca na pauta do mercado.",
-      ["Definição de ângulos e pautas","Mapeamento de veículos e jornalistas","Aproveitamento das matérias em conteúdo e mídia"],[]],
-    ["Eventos","Encontros que colocam a marca frente a frente com quem decide.",
-      ["Escolha dos eventos certos","Ativação e captura de contatos","Follow-up com o comercial"],[]],
-    ["Parcerias","Acesso à audiência de quem já fala com o seu público.",
-      ["Mapeamento de parceiros","Proposta de valor para os dois lados","Ações conjuntas e controle de leads"],[]],
-    ["Comunidade","Um grupo que se reúne em torno da marca e gera demanda recorrente.",
-      ["Definição de formato e rituais","Conteúdo e encontros para engajar","Pontes da comunidade para a oferta"],[]]]],
+    ["mkt","Estratégia de marketing","Posicionamento, mercado e plano de marketing",2000],
+    ["social","Gestão de redes sociais","Estratégia, calendário e gestão dos perfis",2000],
+    ["conteudo","Criação de conteúdos de alta conversão","15 conteúdos por mês (stories, reels ou carrossel)",2000]]],
   ["Converter demanda","Transformar audiência e leads em oportunidades.",[
-    ["Mídia paga","Impactar quem já conhece a marca com a mensagem certa para avançar.",
-      ["Estratégia de retargeting x remarketing","Criativos para quebra de objeção","Setup de campanhas de conversão (lead ads, WhatsApp)"],[]],
-    ["Material rico","Um material de valor trocado por contato, usado em mídia e social engagement.",
-      ["Construção de 1 material rico","Aplicação em mídia paga e social engagement"],
-      ["1 material rico"]],
-    ["Google orgânico","Ser encontrado por quem já está pesquisando a solução.",
-      ["Pesquisa de termos com intenção de compra","Páginas e artigos otimizados","Chamadas para conversão em cada página"],[]],
-    ["Social engagement","Social selling automatizado a partir de um material rico.",
-      ["Construção de 1 material rico","Automação ManyChat para social selling"],
-      ["1 material rico","1 automação ManyChat"]],
-    ["Prospecção ativa","Abordagem direta em contas com perfil ideal.",
-      ["Definição do perfil ideal e lista de contas","Cadência e script de abordagem","Hand-over com o comercial"],[]],
-    ["CRM (Nutrição)","Nutrir os leads da base até estarem prontos para comprar.",
-      ["Segmentação da base","Réguas de nutrição por e-mail e WhatsApp","Lead scoring e passagem para o comercial"],[]]]],
+    ["growth","Estratégia de growth e canais","Análise de mercado, concorrência e canais de aquisição",3000],
+    ["trafego","Tráfego pago","Meta, Google e/ou TikTok Ads, com tracking e reporting",3000],
+    ["crm","Growth e CRM","1 página de vendas, SDR-IA e 1 solução com IA",3000]]],
   ["Monetizar demanda","Fazer a oportunidade virar receita.",[
-    ["Indicação","Clientes satisfeitos trazendo novos clientes de forma estruturada.",
-      ["Momento certo para pedir","Incentivo para quem indica","Acompanhamento das indicações"],[]],
-    ["Venda direta","Reunião consultiva que mapeia o problema e apresenta a proposta.",EOF3,[]],
-    ["Teste (POC)","Prova de conceito com escopo curto e meta clara (GS GTM).",EOF3,[]],
-    ["Low-ticket","Oferta de entrada que gera caixa e transforma lead em cliente.",EOF3,[]],
-    ["Up-sell / Cross-sell","Vender mais para quem já é cliente, aumentando ticket e LTV.",
-      ["Qualificação de lista","Pitch para abordagem","Hand-over com o comercial"],[]]]]
+    ["comercial","Estratégia comercial","Processo de vendas, auditoria do histórico e treinamentos",2000],
+    ["prevendas","Pré-vendas","Qualificação e passagem dos leads para o comercial",2000]]]
 ];
-/* infográfico de cada frente: trilha de ações numeradas + entregáveis em destaque */
-function infog(d,acts,dels){
-  const flow=acts.length===3&&acts.every(a=>a.length<=12);
-  const steps=flow
-    ?`<ol class="ig-flow">${acts.map((a,k)=>`<li><b>${k+1}</b><span>${a}</span></li>`).join("")}</ol>`
-    :`<ol class="ig-steps">${acts.map((a,k)=>`<li><b>${k+1}</b><span>${a}</span></li>`).join("")}</ol>`;
-  const del=false&&dels.length?`<div class="ig-del"><span class="ig-k">Entregamos</span><div>${dels.map(x=>{const m=x.match(/^(\d+)\s+(.*)$/);return `<div class="ig-d">${m?`<strong>${m[1]}</strong><span>${m[2]}</span>`:`<span>${x}</span>`}</div>`}).join("")}</div></div>`:"";
-  return `<p class="ig-p">${d}</p><span class="ig-k">Ações</span>${steps}${del}`;
-}
+const ITENS=FUNIS.flatMap(([f,,items])=>items.map(([id,nome,desc,valor])=>({id,nome,desc,valor,funil:f})));
+/* plano completo fecha no preço definido; qualquer outra combinação é a soma dos itens */
+const PLANOS={
+  gtm:{nome:"GS GTM",preco:6000,mensal:false,resumo:"Diagnóstico e plano estratégico",itens:["mkt","growth","comercial"]},
+  growth:{nome:"GS Growth",preco:12000,mensal:true,garantia:true,resumo:"Operação de growth completa",itens:["mkt","growth","comercial","trafego","crm"]},
+  scale:{nome:"GS Scale",preco:20000,mensal:true,garantia:true,resumo:"Growth, redes sociais e execução ampliada",selo:"Mais contratado",itens:ITENS.map(i=>i.id)}
+};
+const OPERACAO=["social","conteudo","trafego","crm","prevendas"];
+const selecao=()=>Array.isArray(S.sel)?S.sel:PLANOS.scale.itens;
+const planoDe=sel=>Object.keys(PLANOS).find(k=>PLANOS[k].itens.length===sel.length&&PLANOS[k].itens.every(i=>sel.includes(i)));
+const primeiroPlano=id=>PLANOS.gtm.itens.includes(id)?"GS GTM":PLANOS.growth.itens.includes(id)?"GS Growth":"GS Scale";
+const caixa=(i,extra)=>`<label class="sel-item"><input type="checkbox" data-item="${i.id}"><span><strong>${i.nome}</strong><small>${i.desc}</small>${extra||""}</span></label>`;
 const SIS=[
   ["CRM e pipeline","Cada oportunidade com etapa, dono e próxima ação."],
   ["Dashboard de growth","Metas e métricas do funil em tempo real."],
@@ -1059,11 +1044,8 @@ const SIS=[
   ["Mídia e tracking","Investimento medido até a venda."],
   ["Pitch comercial","Otimizações em inside sales."]
 ];
-$("#funis").innerHTML=KANBAN.map(([t,d,items],i)=>`<section class="kb-col"><header class="kb-h"><span class="kb-n">${String(i+1).padStart(2,"0")}</span><div><strong>${t}</strong><p>${d}</p></div><span class="kb-c">${items.length}</span><div class="kb-tg"><button type="button" class="mini-btn" data-col="${i}" aria-expanded="false">Expandir ▾</button></div></header><div class="kb-list">${items.map(([n,x,acts,dels],j)=>`<div class="kb-item" data-key="${i}-${j}"><div class="kb-row"><label class="kb-ck" title="Incluir na estratégia"><input type="checkbox" id="ck-${i}-${j}" data-strat="${i}-${j}" aria-label="Incluir ${n} na estratégia"><i aria-hidden="true"></i></label><button type="button" class="kb-btn" aria-expanded="false" aria-controls="kb-${i}-${j}">${n}<span aria-hidden="true">▾</span></button></div><div class="kb-body" id="kb-${i}-${j}">${infog(x,acts,dels)}</div></div>`).join("")}</div></section>`).join("");
-/* expandir / recolher todos os cards de um setor */
-$$(".kb-tg button").forEach(b=>b.addEventListener("click",()=>{const on=b.getAttribute("aria-expanded")!=="true";$$(".kb-col")[+b.dataset.col].querySelectorAll(".kb-item").forEach(it=>{it.classList.toggle("pinned",on);it.querySelector(".kb-btn").setAttribute("aria-expanded",on)});b.setAttribute("aria-expanded",on);b.textContent=on?"Recolher ▴":"Expandir ▾"}));
-$$(".kb-btn").forEach(btn=>btn.addEventListener("click",()=>{const it=btn.closest(".kb-item"), on=!it.classList.contains("pinned");it.classList.toggle("pinned",on);btn.setAttribute("aria-expanded",on)}));
-$("#miniFunis").innerHTML=KANBAN.flatMap(([t,,items])=>items.map(([n])=>[n,t])).map(([n,t],i)=>`<div><b>${String(i+1).padStart(2,"0")}</b>${n}<small>${t}</small></div>`).join("");
+$("#funis").innerHTML=FUNIS.map(([t,d,items],i)=>`<section class="kb-col"><header class="kb-h"><span class="kb-n">${String(i+1).padStart(2,"0")}</span><div><strong>${t}</strong><p>${d}</p></div></header><div class="sel-list">${ITENS.filter(x=>x.funil===t).map(x=>caixa(x,`<em>${primeiroPlano(x.id)}</em>`)).join("")}</div></section>`).join("");
+$("#miniFunis").innerHTML=ITENS.map((x,i)=>`<div><b>${String(i+1).padStart(2,"0")}</b>${x.nome}<small>${x.funil}</small></div>`).join("");
 /* órbita: os sistemas giram em volta do funil, sustentando as execuções */
 $("#sis").innerHTML=`<span class="orb-ring" aria-hidden="true"></span><span class="orb-ring r2" aria-hidden="true"></span><div class="orb-core"><span class="orb-pulse" aria-hidden="true"></span><small>Funil</small><b>Gerar</b><b>Converter</b><b>Monetizar</b></div>`+SIS.map((s,i)=>{const a=-90+i*360/SIS.length, r=a*Math.PI/180;return `<div class="orb-node" style="left:${50+37*Math.cos(r)}%;top:${50+37*Math.sin(r)}%"><i aria-hidden="true"></i><strong>${s[0]}</strong><span>${s[1]}</span></div>`}).join("");
 $("#miniSis").innerHTML=SIS.map(s=>`<span>${s[0]}</span>`).join("");
@@ -1131,17 +1113,6 @@ $$("form").forEach(f=>f.addEventListener("submit",e=>e.preventDefault()));
 function oppLabel(){$$(".lbl-opps").forEach(el=>el.textContent=oppName())}
 oppLabel();
 
-/* ---------- base da estratégia GS Growth (checkbox em cada frente do kanban) ---------- */
-S.strat=Array.isArray(S.strat)?S.strat:[];
-function renderStrat(){
-  $$("[data-strat]").forEach(c=>{const on=S.strat.includes(c.dataset.strat);c.checked=on;c.closest(".kb-item").classList.toggle("on",on)});
-  $("#stratN").textContent=`${S.strat.length} ${S.strat.length===1?"frente":"frentes"}`;
-  $("#stratB").innerHTML=KANBAN.map(([t,,items],i)=>{const sel=items.filter((_,j)=>S.strat.includes(i+"-"+j)).map(([n])=>n);
-    return `<section><h4>${t}</h4>${sel.length?`<ul>${sel.map(n=>`<li>${n}</li>`).join("")}</ul>`:`<p class="vazio">Nenhuma frente marcada.</p>`}</section>`}).join("");
-}
-$$("[data-strat]").forEach(c=>c.addEventListener("change",()=>{const k=c.dataset.strat;S.strat=S.strat.filter(x=>x!==k);if(c.checked)S.strat.push(k);save();renderStrat()}));
-
-renderStrat();
 
 /* ---------- cálculo ---------- */
 /* alavancas = crescimento de cada métrica sobre o mês anterior (leads, oportunidades, vendas); ticket fixo */
@@ -1308,20 +1279,23 @@ function renderChart(m){
 }
 
 /* ---------- investimento ---------- */
-const PLANOS={
-  gtm:{nome:"GS GTM",preco:6000,mensal:false,resumo:"Diagnóstico e plano estratégico",
-    itens:["Diagnóstico e planejamento estratégico de marketing, vendas e financeiro (12 meses)","Análise de mercado, setor e concorrência para a estratégia de GTM","Auditoria e relatório do histórico","6 encontros de acompanhamento consultivo e treinamentos"],
-    nota:"Planejamento e diagnóstico são entregues em documento."},
-  growth:{nome:"GS Growth",preco:12000,mensal:true,garantia:true,resumo:"Operação de growth completa",base:"Tudo do GS GTM, mais:",
-    itens:["Tráfego pago para alto volume de leads qualificados (Meta, Google e/ou TikTok Ads)","Implementação e otimização de CRM (opcional: SDR-IA)","1 página de vendas","1 solução com IA (agente, dashboard, sistema ou atendimento)"],
-    nota:"Operação de growth completa, com report diário no WhatsApp do empresário."},
-  scale:{nome:"GS Scale",preco:20000,mensal:true,garantia:true,resumo:"Growth, redes sociais e execução ampliada",base:"Tudo do GS GTM e do GS Growth, mais:",selo:"Mais contratado",
-    itens:["Estratégia e gestão de redes sociais","15 conteúdos por mês (stories, reels ou carrossel)","Assessoria para outras execuções: eventos, imprensa, contratação e treinamentos"]}
-};
-const planoAtual=()=>PLANOS[S.plano]?S.plano:"scale";
+function marcar(sel){S.sel=ITENS.map(i=>i.id).filter(id=>sel.includes(id));save();renderInv()}
 function renderPlanos(){
-  $("#planos").innerHTML=Object.entries(PLANOS).map(([k,p])=>`<label class="plano${k==="scale"?" destaque":""}"><input type="radio" name="plano" value="${k}"${k===planoAtual()?" checked":""}><span>${p.selo?`<em>${p.selo}</em>`:""}${p.garantia?`<em class="selo-g selo-g--${k}">Growth 30D · mais vendas em 30 dias</em>`:""}<strong>${p.nome}</strong><small>${p.resumo}</small><b>${brl(p.preco)}${p.mensal?"/mês":""}</b></span></label>`).join("");
-  $$("#planos input").forEach(r=>r.addEventListener("change",()=>{S.plano=r.value;save();renderInv()}));
+  $("#planos").innerHTML=Object.entries(PLANOS).map(([k,p])=>`<label class="plano${k==="scale"?" destaque":""}"><input type="radio" name="plano" value="${k}"><span>${p.selo?`<em>${p.selo}</em>`:""}${p.garantia?`<em class="selo-g selo-g--${k}">Growth 30D · mais vendas em 30 dias</em>`:""}<strong>${p.nome}</strong><small>${p.resumo}</small><b>${brl(p.preco)}${p.mensal?"/mês":""}</b></span></label>`).join("");
+  $$("#planos input").forEach(r=>r.addEventListener("change",()=>marcar(PLANOS[r.value].itens)));
+  $("#atalhos").innerHTML=`<span class="label">Marcar plano</span>`+Object.entries(PLANOS).map(([k,p])=>`<button type="button" class="mini-btn" data-plano="${k}">${p.nome}</button>`).join("")+`<span class="chip" id="stratN"></span>`;
+  $$("[data-plano]").forEach(b=>b.addEventListener("click",()=>marcar(PLANOS[b.dataset.plano].itens)));
+}
+/* caixas dos funis e da proposta usam a mesma seleção */
+document.addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.item;if(!id)return;
+  const sel=selecao().filter(x=>x!==id);if(e.target.checked)sel.push(id);marcar(sel)});
+function orcamento(){
+  const sel=selecao(), k=planoDe(sel), itens=ITENS.filter(i=>sel.includes(i.id));
+  return {k,sel,itens,
+    nome:k?PLANOS[k].nome:"Escopo personalizado",
+    preco:k?PLANOS[k].preco:itens.reduce((a,i)=>a+i.valor,0),
+    mensal:sel.some(id=>OPERACAO.includes(id)),
+    garantia:PLANOS.growth.itens.every(id=>sel.includes(id))};
 }
 /* requisitos da garantia, respondidos na pré-qualificação (true = atende, false = não atende, undefined = confirmar) */
 function requisitos(){
@@ -1334,13 +1308,23 @@ function requisitos(){
     ["Aprovação de peças e páginas em até 2 dias úteis",r(g.gAprova,["Sim"])]];
 }
 function renderPlano(){
-  const p=PLANOS[planoAtual()];
+  const p=orcamento(), vazio=!p.itens.length;
+  $$("#planos input").forEach(r=>r.checked=r.value===p.k);
+  $$("[data-plano]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.plano===p.k));
+  $("#stratN").textContent=`${p.itens.length} ${p.itens.length===1?"item":"itens"}`;
   $("#prLabel").textContent=p.nome;
-  $("#prV").textContent=brl(p.preco);
-  $("#prPer").textContent=p.mensal?"por mês":"valor único";
-  $("#prSplit").hidden=p.mensal;
+  $("#prV").textContent=vazio?"–":brl(p.preco);
+  $("#prPer").textContent=vazio?"marque ao menos um item":p.mensal?"por mês":"valor único";
+  $("#prSplit").hidden=p.mensal||vazio;
   $("#prS1").textContent=$("#prS2").textContent=brl(p.preco/2);
-  $("#entregas").innerHTML=`<div><span class="label">${p.base||"O que está incluso"}</span><ul>${p.itens.map(i=>`<li>${i}</li>`).join("")}</ul></div>${p.nota?`<p>${p.nota}</p>`:""}`;
+  const foco=document.activeElement&&document.activeElement.closest("#entregas")?document.activeElement.dataset.item:null;
+  const notas=[];
+  if(p.itens.some(i=>["mkt","growth","comercial"].includes(i.id)))notas.push("Diagnóstico e planejamento de marketing, vendas e financeiro (12 meses), entregues em documento, com 6 encontros de acompanhamento.");
+  if(p.garantia)notas.push("Report diário no WhatsApp do empresário.");
+  if(p.k==="scale")notas.push("Assessoria para outras execuções: eventos, imprensa, contratação e treinamentos.");
+  $("#entregas").innerHTML=`<span class="label">Itens selecionados (desmarque para ajustar)</span><div class="grupo">${ITENS.map(i=>caixa(i)).join("")}</div>${notas.map(n=>`<p>${n}</p>`).join("")}`;
+  $$("[data-item]").forEach(c=>c.checked=p.sel.includes(c.dataset.item));
+  if(foco){const c=$(`#entregas [data-item="${foco}"]`);c&&c.focus({preventScroll:true})}
   $("#garantia").hidden=!p.garantia;
   const rq=requisitos(), ok=rq.filter(x=>x[1]===true).length, no=rq.filter(x=>x[1]===false).length, falta=rq.length-ok;
   $("#reqs").innerHTML=rq.map(([t,v])=>`<li class="${v===true?"ok":v===false?"no":""}">${t}</li>`).join("");
@@ -1349,12 +1333,12 @@ function renderPlano(){
   $("#passo1").innerHTML=p.mensal?"<strong>Pagamento da 1ª mensalidade</strong><p>Reserva a agenda da operação</p>":"<strong>Pagamento do sinal</strong><p>50% para reservar a agenda</p>";
   $("#passo2").textContent=p.garantia?"Escopo, metas e garantia formalizados":"Escopo e prazos formalizados";
   $("#passo3").innerHTML=p.mensal?"<strong>Acessos e briefing</strong><p>Contas, dados e histórico liberados</p>":"<strong>Restante da entrada</strong><p>Pagamento dos 50% finais</p>";
-  $("#passo5").textContent=p.mensal?"Operação mensal em execução":"Diagnóstico, planejamento e os 6 encontros";
+  $("#passo5").textContent=p.mensal?"Operação mensal em execução":"Diagnóstico, planejamento e encontros";
   return p;
 }
 function renderInv(){
-  const p=renderPlano(), PRICE=p.preco;
-  /* o GTM entrega plano, não execução: sem promessa de payback */
+  const p=renderPlano(), PRICE=p.preco, nomeInv=p.k?p.nome:"investimento";
+  /* sem a operação completa não há garantia nem promessa de payback */
   $("#payback").hidden=!p.garantia;
   const m=model(), emp=(S.txt.empresa||"").trim();
   $("#invTitle").textContent=emp?`Proposta para ${emp}`:"Proposta";
@@ -1375,7 +1359,7 @@ function renderInv(){
     let h=`<span class="line"></span><span class="fill" style="width:${p}%"></span><span class="mk" style="left:${p}%" title="Payback"></span>`;
     for(let t=0;t<=span;t+=30)h+=`<span class="tk" style="left:${t/span*100}%">${t===0?"dia 0":t+"d"}</span>`;
     track.innerHTML=h;
-    $("#pbNote").textContent=`Com ${brl(m.inc)} de receita incremental por mês, os ${brl(PRICE)} do ${PLANOS[planoAtual()].nome} voltam em ${days} dias.`;
+    $("#pbNote").textContent=`Com ${brl(m.inc)} de receita incremental por mês, os ${brl(PRICE)} do ${nomeInv} voltam em ${days} dias.`;
   }else{
     $("#pbDays").textContent="–";chip.className="chip";chip.textContent="ajuste as alavancas";
     track.innerHTML=`<span class="line"></span>`;$("#pbNote").textContent="Preencha a calculadora e escolha as alavancas para calcular o payback.";
@@ -1413,15 +1397,13 @@ document.addEventListener("keydown",e=>{
 /* ---------- roteiro e reset ---------- */
 /* Nova reunião: zera simulador, pré-qualificação, anotações, estratégia e badge, sem recarregar */
 function resetMeeting(){
-  S=JSON.parse(JSON.stringify(DEF));S.example=false;S.calc={};S.strat=[];S.levMan={};S.levFixed=null;S.g={};S.revealed={};
+  S=JSON.parse(JSON.stringify(DEF));S.example=false;S.calc={};S.levMan={};S.levFixed=null;S.g={};S.revealed={};
   save();
   CALC_IDS.forEach(id=>$("#"+id).value="");$("#pqTicket").value="";
   $$("[data-k]").forEach(el=>el.value="");
   $$(".seg input").forEach(r=>r.checked=false);
   $$(".revealed").forEach(sec=>sec.classList.remove("revealed"));chartAnimated=false;
-  $$(".kb-item").forEach(it=>{it.classList.remove("pinned");it.querySelector(".kb-btn").setAttribute("aria-expanded","false")});
-  $$(".kb-tg button").forEach(b=>{b.setAttribute("aria-expanded","false");b.textContent="Expandir ▾"});
-  renderPlanos();oppLabel();renderAll();renderStrat();
+  renderPlanos();oppLabel();renderAll();
   go(0);
 }
 /* movimento sutil nos títulos: crescem e ganham opacidade perto do centro da tela, encolhem e somem ao sair */
