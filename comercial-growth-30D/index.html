@@ -482,6 +482,35 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
 .pb-track .tk::before{content:"";position:absolute;left:50%;top:-12px;width:1px;height:6px;background:#A9A59C}
 .pb-note{font-size:13px;color:#CFCDC6}
 
+.planos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.plano{cursor:pointer;position:relative}
+.plano input{position:absolute;opacity:0;pointer-events:none}
+.plano > span{display:flex;flex-direction:column;gap:4px;height:100%;border:2px solid var(--line-2);border-radius:14px;padding:16px;background:var(--card)}
+.plano strong{font-family:var(--f-display);font-size:22px;line-height:1.1}
+.plano small{font-size:13px;color:var(--ink-2)}
+.plano b{font-variant-numeric:tabular-nums}
+.plano em{align-self:flex-start;font-style:normal;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);font-weight:600}
+.plano input:checked + span{border-color:var(--accent);background:rgba(255,107,0,.1)}
+.plano input:focus-visible + span{outline:2px solid var(--accent-ink);outline-offset:2px}
+.plano.destaque > span{background:var(--accent);border-color:var(--accent);color:#0A0A0A}
+.plano.destaque small,.plano.destaque em{color:#0A0A0A}
+.plano.destaque input:checked + span{background:var(--accent);border-color:#0A0A0A}
+.plano em.selo-g{padding:4px 10px;border-radius:999px;font-weight:700}
+.plano em.selo-g--growth{background:var(--accent);color:#0A0A0A}
+.plano em.selo-g--scale{background:#9D00FF;color:#fff;box-shadow:0 0 16px rgba(157,0,255,.75)}
+.plano.destaque > span,.plano.destaque input:checked + span{border-color:#9D00FF;box-shadow:0 0 20px rgba(157,0,255,.4)}
+.price .per{display:block;font-size:16px;color:var(--ink-2);margin-top:6px}
+.entregas{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:20px}
+.entregas ul{margin:6px 0 0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.entregas p{font-size:13px;color:var(--ink-2)}
+.garantia .reqs{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:13.5px}
+.reqs li::before{content:"○ ";color:var(--ink-3)}
+.reqs li.ok::before{content:"✓ ";color:#1E7A4C;font-weight:700}
+.reqs li.no::before{content:"✕ ";color:#B3261E;font-weight:700}
+.garantia .status{display:block;margin-top:8px;font-weight:700;font-size:14px;color:var(--ink)}
+.garantia > div > span{display:block}
+.payback[hidden],.garantia[hidden],.split[hidden]{display:none}
+
 /* ---------- 10. próximos passos ---------- */
 .road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;list-style:none;margin:0;padding:0}
 .road::before{content:"";position:absolute;left:10%;right:10%;top:23px;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent) 40%,var(--line-2))}
@@ -525,7 +554,7 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
   .of-row{grid-template-columns:minmax(0,1fr) minmax(0,110px)}
   .of-row .bar{grid-column:1 / -1;grid-row:2}
   .gov li{grid-template-columns:minmax(0,1fr);gap:4px}
-  .split{grid-template-columns:minmax(0,1fr)}
+  .split,.planos{grid-template-columns:minmax(0,1fr)}
   .author small{display:none}
 }
 </style>
@@ -715,6 +744,15 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
             <div class="field"><span class="label">Modelo comercial</span><div class="seg" data-name="modelo"></div></div>
           </div>
         </div>
+        <div class="qbox">
+          <h3><span class="n">D</span>Garantia de vendas</h3>
+          <div class="field"><span class="label">Quanto pode investir em mídia por mês?</span><div class="seg" data-name="gMidia"></div></div>
+          <div class="field"><span class="label">Em quanto tempo o time responde um lead?</span><div class="seg" data-name="gResposta"></div></div>
+          <div class="row2">
+            <div class="field"><span class="label">Libera dados de marketing, vendas e financeiro?</span><div class="seg" data-name="gDados"></div></div>
+            <div class="field"><span class="label">Aprova peças e páginas em até 2 dias úteis?</span><div class="seg" data-name="gAprova"></div></div>
+          </div>
+        </div>
       </form>
       <div class="locked" aria-label="Prévia bloqueada do método">
         <div class="blur" aria-hidden="true">
@@ -773,7 +811,7 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
       <article class="fx hot" id="fx3">
         <header class="fx-h">
           <span class="fx-n">3</span>
-          <div><h3>Funil otimizado com programa Growth 30D</h3><p>Pelo menos +10% de receita sobre a meta.</p></div>
+          <div><h3>Funil otimizado com GS Growth</h3><p>Pelo menos +10% de receita sobre a meta.</p></div>
           <span class="chip" id="levChip">–</span>
         </header>
         <div class="fx-meta"><span class="label">Super meta de faturamento</span><span class="supermeta" id="superMeta">–</span><span class="supermeta-s" id="superMetaS"></span></div>
@@ -784,12 +822,12 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
     <div class="kpis">
       <div class="kpi"><span class="label">Mês anterior</span><span class="v" id="kAsIs">–</span><span class="s">receita realizada</span></div>
       <div class="kpi"><span class="label">Projeção da meta</span><span class="v" id="kMeta">–</span><span class="s" id="kMetaS">–</span></div>
-      <div class="kpi hot"><span class="label">Growth 30D</span><span class="v" id="kOpt">–</span><span class="s" id="kOptS">–</span></div>
-      <div class="kpi"><span class="label">Incremento/mês</span><span class="v" id="kInc">–</span><span class="s">Growth 30D vs. mês anterior</span></div>
+      <div class="kpi hot"><span class="label">GS Growth</span><span class="v" id="kOpt">–</span><span class="s" id="kOptS">–</span></div>
+      <div class="kpi"><span class="label">Incremento/mês</span><span class="v" id="kInc">–</span><span class="s">GS Growth vs. mês anterior</span></div>
     </div>
     <div class="meta-bar">
       <div class="meta-track"><span class="fo" id="mtO"></span><span class="fa" id="mtA"></span><span class="goal" id="mtG" title="Meta"></span></div>
-      <div class="legend"><span><i style="background:var(--bar-base)"></i>Mês anterior</span><span><i style="background:var(--accent)"></i>Growth 30D</span><span><i style="background:var(--ink);width:2px"></i>Meta</span></div>
+      <div class="legend"><span><i style="background:var(--bar-base)"></i>Mês anterior</span><span><i style="background:var(--accent)"></i>GS Growth</span><span><i style="background:var(--ink);width:2px"></i>Meta</span></div>
     </div>
   </div>
 </section>
@@ -804,12 +842,12 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
     <div class="rev chart-card">
       <div class="chart-head">
         <div class="chart-total"><span class="label">Receita incremental acumulada em 12 meses</span><span class="v" id="cTotal">–</span><span class="s" id="cTotalS">–</span></div>
-        <div class="legend"><span><i style="background:var(--bar-base)"></i>Receita flat (As Is)</span><span><i style="background:var(--accent)"></i>Growth 30D + 5% ao mês</span></div>
+        <div class="legend"><span><i style="background:var(--bar-base)"></i>Receita flat (As Is)</span><span><i style="background:var(--accent)"></i>GS Growth + 5% ao mês</span></div>
       </div>
       <div class="chart-box" id="chartBox"><div class="tip" id="tip"></div></div>
       <div class="chart-foot">
         <div class="kpi"><span class="label">Receita flat em 12 meses</span><span class="v" id="cFlat">–</span></div>
-        <div class="kpi"><span class="label">Receita com Growth 30D</span><span class="v" id="cGrow">–</span></div>
+        <div class="kpi"><span class="label">Receita com GS Growth</span><span class="v" id="cGrow">–</span></div>
         <div class="kpi hot"><span class="label">Receita do mês 12</span><span class="v" id="cM12">–</span><span class="s" id="cM12S">–</span></div>
       </div>
     </div>
@@ -833,7 +871,7 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
       </svg>
     </div>
     <div class="block"><span class="label">Funis · gerar, converter e monetizar demanda</span><div class="kanban" id="funis"></div></div>
-    <div class="strat" id="strat"><div class="strat-h"><div><span class="label">Base da estratégia</span><strong>Programa Growth 30D</strong></div><div class="strat-a"><span class="chip" id="stratN">0 frentes</span></div></div><div class="strat-b" id="stratB"></div></div>
+    <div class="strat" id="strat"><div class="strat-h"><div><span class="label">Base da estratégia</span><strong>GS Growth</strong></div><div class="strat-a"><span class="chip" id="stratN">0 frentes</span></div></div><div class="strat-b" id="stratB"></div></div>
     <div class="met-grid">
       <div class="block"><span class="label">6 alavancas de growth · por trás de cada execução</span><div class="orbit" id="sis"></div></div>
       <div class="block"><span class="label">Governança e processos</span>
@@ -874,28 +912,30 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
       <div class="kicker">Investimento</div>
       <h2 id="invTitle">Proposta</h2>
     </div>
+    <div class="planos" id="planos" role="radiogroup" aria-label="Módulo de solução"></div>
     <div class="inv">
       <div class="price">
-        <div><span class="label">Investimento no programa</span><div class="v">R$ 9.000</div></div>
-        <div class="split">
-          <div><span class="label">50% antes</span><strong>R$ 4.500</strong><span>Sinal para reservar a agenda</span></div>
-          <div><span class="label">50% depois</span><strong>R$ 4.500</strong><span>Restante após a assinatura do contrato</span></div>
+        <div><span class="label" id="prLabel">Investimento</span><div class="v" id="prV">–</div><span class="per" id="prPer"></span></div>
+        <div class="split" id="prSplit">
+          <div><span class="label">50% antes</span><strong id="prS1">–</strong><span>Sinal para reservar a agenda</span></div>
+          <div><span class="label">50% depois</span><strong id="prS2">–</strong><span>Restante após a assinatura do contrato</span></div>
         </div>
-        <div class="garantia">
+        <div class="entregas" id="entregas"></div>
+        <div class="garantia" id="garantia">
           <svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 3 6 8v9c0 7.6 5.1 13.7 12 16 6.9-2.3 12-8.4 12-16V8L18 3Z" stroke="#C94F00" stroke-width="1.6" fill="rgba(255,107,0,.14)"/><path d="m12.5 18 4 4 7-8" stroke="#C94F00" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><strong>100% do investimento garantido</strong><span>Condicionado ao atingimento integral do resultado.</span></div>
+          <div><strong>100% do investimento garantido</strong><span><b>Growth 30D:</b> mais vendas em 30 dias, com a garantia condicionada aos requisitos abaixo.</span><ul class="reqs" id="reqs"></ul><span class="status" id="gStatus"></span></div>
         </div>
       </div>
       <div class="obj">
         <span class="label" style="color:var(--ink-2)">O objetivo que vamos buscar, por mês</span>
         <div class="obj-funil" id="objFunil"></div>
-        <div class="payback">
+        <div class="payback" id="payback">
           <div class="pb-head">
             <div><span class="label">Payback estimado</span><div class="v" id="pbDays">–</div></div>
             <span class="chip" id="pbChip">–</span>
           </div>
           <div class="roi">
-            <div class="roi-c hot"><span class="label">ROI em 30 dias</span><strong id="roi1">–</strong><small id="roi1s">–</small></div>
+            <div class="roi-c hot"><span class="label">ROI no mês</span><strong id="roi1">–</strong><small id="roi1s">–</small></div>
           </div>
           <div class="pb-track" id="pbTrack"></div>
           <p class="pb-note" id="pbNote">–</p>
@@ -914,11 +954,11 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
       <h2>Como começamos</h2>
     </div>
     <ol class="road">
-      <li><span class="node">1</span><div><strong>Pagamento do sinal</strong><p>50% para reservar a agenda do programa</p></div></li>
-      <li><span class="node">2</span><div><strong>Assinatura do contrato</strong><p>Escopo, metas e garantia formalizados</p></div></li>
-      <li><span class="node">3</span><div><strong>Restante da entrada</strong><p>Pagamento dos 50% finais</p></div></li>
+      <li><span class="node">1</span><div id="passo1"><strong>Pagamento do sinal</strong><p>50% para reservar a agenda</p></div></li>
+      <li><span class="node">2</span><div><strong>Assinatura do contrato</strong><p id="passo2">Escopo, metas e garantia formalizados</p></div></li>
+      <li><span class="node">3</span><div id="passo3"><strong>Restante da entrada</strong><p>Pagamento dos 50% finais</p></div></li>
       <li><span class="node">4</span><div><strong>Reunião de kick-off</strong><p>Acessos, dados e time alinhados</p></div></li>
-      <li><span class="node">5</span><div><strong>Sequência do programa</strong><p>As 4 semanas do método em execução</p></div></li>
+      <li><span class="node">5</span><div><strong>Sequência do programa</strong><p id="passo5">Operação em execução</p></div></li>
     </ol>
     <div class="fim">
       <div class="h">Let&rsquo;s grow!!</div>
@@ -997,7 +1037,7 @@ const KANBAN=[
     ["Indicação","Clientes satisfeitos trazendo novos clientes de forma estruturada.",
       ["Momento certo para pedir","Incentivo para quem indica","Acompanhamento das indicações"],[]],
     ["Venda direta","Reunião consultiva que mapeia o problema e apresenta a proposta.",EOF3,[]],
-    ["Teste (POC)","Prova de conceito com escopo curto e meta clara (Growth 30D).",EOF3,[]],
+    ["Teste (POC)","Prova de conceito com escopo curto e meta clara (GS GTM).",EOF3,[]],
     ["Low-ticket","Oferta de entrada que gera caixa e transforma lead em cliente.",EOF3,[]],
     ["Up-sell / Cross-sell","Vender mais para quem já é cliente, aumentando ticket e LTV.",
       ["Qualificação de lista","Pitch para abordagem","Hand-over com o comercial"],[]]]]
@@ -1008,7 +1048,7 @@ function infog(d,acts,dels){
   const steps=flow
     ?`<ol class="ig-flow">${acts.map((a,k)=>`<li><b>${k+1}</b><span>${a}</span></li>`).join("")}</ol>`
     :`<ol class="ig-steps">${acts.map((a,k)=>`<li><b>${k+1}</b><span>${a}</span></li>`).join("")}</ol>`;
-  const del=dels.length?`<div class="ig-del"><span class="ig-k">Entregamos</span><div>${dels.map(x=>{const m=x.match(/^(\d+)\s+(.*)$/);return `<div class="ig-d">${m?`<strong>${m[1]}</strong><span>${m[2]}</span>`:`<span>${x}</span>`}</div>`}).join("")}</div></div>`:"";
+  const del=false&&dels.length?`<div class="ig-del"><span class="ig-k">Entregamos</span><div>${dels.map(x=>{const m=x.match(/^(\d+)\s+(.*)$/);return `<div class="ig-d">${m?`<strong>${m[1]}</strong><span>${m[2]}</span>`:`<span>${x}</span>`}</div>`}).join("")}</div></div>`:"";
   return `<p class="ig-p">${d}</p><span class="ig-k">Ações</span>${steps}${del}`;
 }
 const SIS=[
@@ -1028,7 +1068,7 @@ $("#miniFunis").innerHTML=KANBAN.flatMap(([t,,items])=>items.map(([n])=>[n,t])).
 $("#sis").innerHTML=`<span class="orb-ring" aria-hidden="true"></span><span class="orb-ring r2" aria-hidden="true"></span><div class="orb-core"><span class="orb-pulse" aria-hidden="true"></span><small>Funil</small><b>Gerar</b><b>Converter</b><b>Monetizar</b></div>`+SIS.map((s,i)=>{const a=-90+i*360/SIS.length, r=a*Math.PI/180;return `<div class="orb-node" style="left:${50+37*Math.cos(r)}%;top:${50+37*Math.sin(r)}%"><i aria-hidden="true"></i><strong>${s[0]}</strong><span>${s[1]}</span></div>`}).join("");
 $("#miniSis").innerHTML=SIS.map(s=>`<span>${s[0]}</span>`).join("");
 
-const SEGS={mkt:["Sim","Parcial","Não"],mktQuem:["Time interno","Fornecedor","Ambos"],vendasTime:["Sim","Só o fundador","Não"],crm:["Sim","Não"],modelo:["Inside Sales","E-commerce","Híbrido"]};
+const SEGS={mkt:["Sim","Parcial","Não"],mktQuem:["Time interno","Fornecedor","Ambos"],vendasTime:["Sim","Só o fundador","Não"],crm:["Sim","Não"],modelo:["Inside Sales","E-commerce","Híbrido"],gMidia:["R$ 5 mil ou mais","Menos de R$ 5 mil","Sem mídia"],gResposta:["Até 1 hora","No mesmo dia","Mais de 1 dia"],gDados:["Sim","Não"],gAprova:["Sim","Não"]};
 for(const [name,opts] of Object.entries(SEGS)){
   document.querySelector(`.seg[data-name="${name}"]`).innerHTML=opts.map((o,i)=>`<label><input type="radio" name="${name}" id="${name}-${i}" value="${o}"><span>${o}</span></label>`).join("");
 }
@@ -1083,7 +1123,7 @@ $$("[data-k]").forEach(el=>{const v=S.txt[el.dataset.k];if(v!=null)el.value=v});
 for(const [n,v] of Object.entries(S.seg)){const r=[...document.getElementsByName(n)].find(x=>x.value===v);if(r)r.checked=true}
 
 $$("[data-k]").forEach(el=>el.addEventListener("input",()=>{S.txt[el.dataset.k]=el.value;save();if(el.dataset.k==="empresa")renderInv()}));
-$$(".seg input").forEach(r=>r.addEventListener("change",()=>{S.seg[r.name]=r.value;save();if(r.name==="modelo"){oppLabel();renderAll()}}));
+$$(".seg input").forEach(r=>r.addEventListener("change",()=>{S.seg[r.name]=r.value;save();if(r.name==="modelo"){oppLabel();renderAll()}else renderInv()}));
 CALC_IDS.forEach(id=>$("#"+id).addEventListener("input",e=>{const v=parseFloat(e.target.value);S.calc[id]=isFinite(v)?v:null;S.example=false;S.levFixed=null;S.levMan={};if(id==="ticket")$("#pqTicket").value=e.target.value;save();renderAll()}));
 $("#pqTicket").addEventListener("input",e=>{const v=parseFloat(e.target.value);S.calc.ticket=isFinite(v)?v:null;$("#ticket").value=e.target.value;S.example=false;save();renderAll()});
 $$("form").forEach(f=>f.addEventListener("submit",e=>e.preventDefault()));
@@ -1091,7 +1131,7 @@ $$("form").forEach(f=>f.addEventListener("submit",e=>e.preventDefault()));
 function oppLabel(){$$(".lbl-opps").forEach(el=>el.textContent=oppName())}
 oppLabel();
 
-/* ---------- base da estratégia Growth 30D (checkbox em cada frente do kanban) ---------- */
+/* ---------- base da estratégia GS Growth (checkbox em cada frente do kanban) ---------- */
 S.strat=Array.isArray(S.strat)?S.strat:[];
 function renderStrat(){
   $$("[data-strat]").forEach(c=>{const on=S.strat.includes(c.dataset.strat);c.checked=on;c.closest(".kb-item").classList.toggle("on",on)});
@@ -1121,7 +1161,7 @@ function model(){
 }
 /* projeção: mesmas taxas, ticket e CPL do mês anterior; só o volume escala até a meta */
 function projFunnel(b,meta){const need=b.R>0&&meta?meta/b.R-1:0;return {need,f:funnel(b,{leads:need,c1:0,c2:0,ticket:0},true)}}
-/* alvo do Growth 30D: meta do funil 2 + 10% (sem meta, mês anterior + 10%) */
+/* alvo do GS Growth: meta do funil 2 + 10% (sem meta, mês anterior + 10%) */
 function target(){const b=base(), meta=+S.calc.meta||0;return (meta>0?meta:b.R)*1.10}
 /* Cada alavanca multiplica a receita: leads (volume), oportunidades (conversão lead→op) e vendas (conversão op→venda).
    Subir qualquer uma aumenta as etapas seguintes e a receita. O resultado segue os ajustes feitos à mão e pode passar
@@ -1228,7 +1268,7 @@ function renderCalc(m){
 const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 let chartAnimated=false;
 function niceStep(raw){const p=Math.pow(10,Math.floor(Math.log10(raw)));const f=raw/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
-/* projeção 12 meses: flat = receita realizada (As Is); com Growth 30D o mês 1 parte da receita otimizada (funil 3) e cresce +5% ao mês */
+/* projeção 12 meses: flat = receita realizada (As Is); com GS Growth o mês 1 parte da receita otimizada (funil 3) e cresce +5% ao mês */
 function proj12(base,opt){const now=new Date(),start=opt>0?opt:base;
   return Array.from({length:12},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()+i+1,1);return{lb:MES[d.getMonth()]+"/"+String(d.getFullYear()).slice(2),base,inc:Math.max(0,start*Math.pow(1.05,i)-base)}})}
 function renderChart(m){
@@ -1244,7 +1284,7 @@ function renderChart(m){
   const W=960,H=360,ml=72,mr=16,mt=28,mb=36,iw=W-ml-mr,ih=H-mt-mb;
   const max=last||1, st=niceStep(max/4), ymax=Math.ceil(max/st)*st;
   const y=v=>mt+ih-(v/ymax)*ih, band=iw/12, bw=Math.min(44,band*.56);
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Projeção de 12 meses: receita flat contra Growth 30D com +5% ao mês">`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Projeção de 12 meses: receita flat contra GS Growth com +5% ao mês">`;
   for(let v=0;v<=ymax+1e-6;v+=st)s+=`<line class="gl" x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}"></line><text x="${ml-10}" y="${y(v)+4}" text-anchor="end">${short(v).replace("R$ ","")}</text>`;
   data.forEach((d,i)=>{
     const x=ml+band*i+(band-bw)/2, yb=y(d.base), hb=y(0)-yb, yi=y(d.base+d.inc), hi=Math.max(0,yb-2-yi), r=Math.min(4,hi/2);
@@ -1268,8 +1308,54 @@ function renderChart(m){
 }
 
 /* ---------- investimento ---------- */
-const PRICE=9000;
+const PLANOS={
+  gtm:{nome:"GS GTM",preco:6000,mensal:false,resumo:"Diagnóstico e plano estratégico",
+    itens:["Diagnóstico e planejamento estratégico de marketing, vendas e financeiro (12 meses)","Análise de mercado, setor e concorrência para a estratégia de GTM","Auditoria e relatório do histórico","6 encontros de acompanhamento consultivo e treinamentos"],
+    nota:"Planejamento e diagnóstico são entregues em documento."},
+  growth:{nome:"GS Growth",preco:12000,mensal:true,garantia:true,resumo:"Operação de growth completa",base:"Tudo do GS GTM, mais:",
+    itens:["Tráfego pago para alto volume de leads qualificados (Meta, Google e/ou TikTok Ads)","Implementação e otimização de CRM (opcional: SDR-IA)","1 página de vendas","1 solução com IA (agente, dashboard, sistema ou atendimento)"],
+    nota:"Operação de growth completa, com report diário no WhatsApp do empresário."},
+  scale:{nome:"GS Scale",preco:20000,mensal:true,garantia:true,resumo:"Growth, redes sociais e execução ampliada",base:"Tudo do GS GTM e do GS Growth, mais:",selo:"Mais contratado",
+    itens:["Estratégia e gestão de redes sociais","15 conteúdos por mês (stories, reels ou carrossel)","Assessoria para outras execuções: eventos, imprensa, contratação e treinamentos"]}
+};
+const planoAtual=()=>PLANOS[S.plano]?S.plano:"scale";
+function renderPlanos(){
+  $("#planos").innerHTML=Object.entries(PLANOS).map(([k,p])=>`<label class="plano${k==="scale"?" destaque":""}"><input type="radio" name="plano" value="${k}"${k===planoAtual()?" checked":""}><span>${p.selo?`<em>${p.selo}</em>`:""}${p.garantia?`<em class="selo-g selo-g--${k}">Growth 30D · mais vendas em 30 dias</em>`:""}<strong>${p.nome}</strong><small>${p.resumo}</small><b>${brl(p.preco)}${p.mensal?"/mês":""}</b></span></label>`).join("");
+  $$("#planos input").forEach(r=>r.addEventListener("change",()=>{S.plano=r.value;save();renderInv()}));
+}
+/* requisitos da garantia, respondidos na pré-qualificação (true = atende, false = não atende, undefined = confirmar) */
+function requisitos(){
+  const g=S.seg, r=(v,ok)=>v?ok.includes(v):undefined;
+  return [["Mídia paga a partir de R$ 5 mil por mês",r(g.gMidia,["R$ 5 mil ou mais"])],
+    ["Pessoa ou time de vendas atendendo os leads",r(g.vendasTime,["Sim","Só o fundador"])],
+    ["Leads respondidos no mesmo dia",r(g.gResposta,["Até 1 hora","No mesmo dia"])],
+    ["CRM atualizado com todas as oportunidades",g.crm==="Sim"?true:undefined],
+    ["Acesso aos dados de marketing, vendas e financeiro",r(g.gDados,["Sim"])],
+    ["Aprovação de peças e páginas em até 2 dias úteis",r(g.gAprova,["Sim"])]];
+}
+function renderPlano(){
+  const p=PLANOS[planoAtual()];
+  $("#prLabel").textContent=p.nome;
+  $("#prV").textContent=brl(p.preco);
+  $("#prPer").textContent=p.mensal?"por mês":"valor único";
+  $("#prSplit").hidden=p.mensal;
+  $("#prS1").textContent=$("#prS2").textContent=brl(p.preco/2);
+  $("#entregas").innerHTML=`<div><span class="label">${p.base||"O que está incluso"}</span><ul>${p.itens.map(i=>`<li>${i}</li>`).join("")}</ul></div>${p.nota?`<p>${p.nota}</p>`:""}`;
+  $("#garantia").hidden=!p.garantia;
+  const rq=requisitos(), ok=rq.filter(x=>x[1]===true).length, no=rq.filter(x=>x[1]===false).length, falta=rq.length-ok;
+  $("#reqs").innerHTML=rq.map(([t,v])=>`<li class="${v===true?"ok":v===false?"no":""}">${t}</li>`).join("");
+  $("#gStatus").textContent=no?`Garantia indisponível: ajustar ${no} ${no===1?"requisito":"requisitos"}.`:falta?`Falta confirmar ${falta} ${falta===1?"requisito":"requisitos"}.`:"Cliente atende todos os requisitos.";
+  /* próximos passos seguem o módulo */
+  $("#passo1").innerHTML=p.mensal?"<strong>Pagamento da 1ª mensalidade</strong><p>Reserva a agenda da operação</p>":"<strong>Pagamento do sinal</strong><p>50% para reservar a agenda</p>";
+  $("#passo2").textContent=p.garantia?"Escopo, metas e garantia formalizados":"Escopo e prazos formalizados";
+  $("#passo3").innerHTML=p.mensal?"<strong>Acessos e briefing</strong><p>Contas, dados e histórico liberados</p>":"<strong>Restante da entrada</strong><p>Pagamento dos 50% finais</p>";
+  $("#passo5").textContent=p.mensal?"Operação mensal em execução":"Diagnóstico, planejamento e os 6 encontros";
+  return p;
+}
 function renderInv(){
+  const p=renderPlano(), PRICE=p.preco;
+  /* o GTM entrega plano, não execução: sem promessa de payback */
+  $("#payback").hidden=!p.garantia;
   const m=model(), emp=(S.txt.empresa||"").trim();
   $("#invTitle").textContent=emp?`Proposta para ${emp}`:"Proposta";
   const rows=[["Leads",m.L2,m.L,num],[oppName(),m.O2,m.O,num],["Vendas",m.V2,m.V,num],["Receita",m.R2,m.R,brl]];
@@ -1289,13 +1375,14 @@ function renderInv(){
     let h=`<span class="line"></span><span class="fill" style="width:${p}%"></span><span class="mk" style="left:${p}%" title="Payback"></span>`;
     for(let t=0;t<=span;t+=30)h+=`<span class="tk" style="left:${t/span*100}%">${t===0?"dia 0":t+"d"}</span>`;
     track.innerHTML=h;
-    $("#pbNote").textContent=`Com ${brl(m.inc)} de receita incremental por mês, os ${brl(PRICE)} do programa voltam em ${days} dias.`;
+    $("#pbNote").textContent=`Com ${brl(m.inc)} de receita incremental por mês, os ${brl(PRICE)} do ${PLANOS[planoAtual()].nome} voltam em ${days} dias.`;
   }else{
     $("#pbDays").textContent="–";chip.className="chip";chip.textContent="ajuste as alavancas";
     track.innerHTML=`<span class="line"></span>`;$("#pbNote").textContent="Preencha a calculadora e escolha as alavancas para calcular o payback.";
   }
 }
 
+renderPlanos();
 function renderAll(){renderLevers();const m=model();renderCalc(m);renderChart(m);renderInv()}
 renderAll();
 
@@ -1334,7 +1421,7 @@ function resetMeeting(){
   $$(".revealed").forEach(sec=>sec.classList.remove("revealed"));chartAnimated=false;
   $$(".kb-item").forEach(it=>{it.classList.remove("pinned");it.querySelector(".kb-btn").setAttribute("aria-expanded","false")});
   $$(".kb-tg button").forEach(b=>{b.setAttribute("aria-expanded","false");b.textContent="Expandir ▾"});
-  oppLabel();renderAll();renderStrat();
+  renderPlanos();oppLabel();renderAll();renderStrat();
   go(0);
 }
 /* movimento sutil nos títulos: crescem e ganham opacidade perto do centro da tela, encolhem e somem ao sair */

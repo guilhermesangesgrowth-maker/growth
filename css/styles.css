@@ -1732,3 +1732,20 @@ body.gha-s3 .wa-float { bottom: calc(92px + env(safe-area-inset-bottom)); }
   #sobre.deck--photo .about__bg img { filter: brightness(1) saturate(1.02); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%); mask-image: linear-gradient(90deg, transparent 0%, #000 28%); }
   #sobre.deck--photo .about__bg::after { background: linear-gradient(90deg, var(--black) 0%, rgba(10,10,10,0.4) 26%, rgba(10,10,10,0) 52%), linear-gradient(0deg, var(--black) 0%, rgba(10,10,10,0) 14%); }
 }
+
+/* Soluções: GS Scale em laranja cheio para maior destaque */
+.sol .offer-card--orange { background: var(--orange); border: 2px solid var(--orange); color: var(--black); }
+.sol .offer-card--orange .offer-card__tag { border-color: rgba(10, 10, 10, 0.55); color: var(--black); }
+.sol .offer-card--orange .offer-card__list li::before,
+.sol .offer-card--orange .offer-card__list li.offer-card__lead { color: var(--black); }
+.sol .offer-card__tag { align-self: flex-start; }
+.sol .sol__card.offer-card--orange { opacity: 1; }
+
+/* Etiquetas de garantia (laranja no Growth, roxo neon no Scale) e detalhes em roxo neon */
+:root { --neon: #9D00FF; }
+.sol .offer-card__tag.tag-garantia { font-weight: 700; border-width: 2px; }
+.sol .offer-card__tag.tag-garantia--growth { background: var(--orange); border-color: var(--orange); color: var(--black); }
+.sol .offer-card__tag.tag-garantia--scale { background: var(--neon); border-color: var(--neon); color: #fff; box-shadow: 0 0 18px rgba(157, 0, 255, .75); }
+.sol .offer-card--orange { border-color: var(--neon); box-shadow: 0 0 0 1px var(--neon), 0 0 22px rgba(157, 0, 255, .35); }
+.sol .offer-card--orange .offer-card__list li::before { color: var(--neon); font-weight: 700; }
+.sol__dots button[aria-controls="sol-scale"][aria-selected="true"] { background: var(--neon); }
