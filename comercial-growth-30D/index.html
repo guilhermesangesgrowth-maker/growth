@@ -605,6 +605,8 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
   .author small{display:none}
 }
 .brandbar{display:flex;align-items:center;gap:14px;min-width:0}.brandbar__logo{height:18px;width:auto;flex:none}@media (max-width:859px){.brandbar{gap:12px}.brandbar__logo{height:18px}.brandbar .author{padding:0;border:0;gap:0}.brandbar .author span{display:none}.brandbar .author img{width:40px;height:40px}}
+.inv-meta{display:block;margin-top:3px;padding:0;border:0;background:none;font:600 11.5px var(--f-mono);color:var(--accent-ink);text-decoration:underline;cursor:pointer;text-align:left}
+.inv-meta[hidden]{display:none}
 </style>
 
 <header class="chrome">
@@ -871,7 +873,7 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
       <article class="fx" id="fx2">
         <header class="fx-h">
           <span class="fx-n">2</span>
-          <div><h3>Projeção com a meta</h3><p>O mesmo funil do mês anterior contra a meta do próximo mês.</p></div>
+          <div><h3>Projeção com a meta</h3><p>O mesmo funil contra a meta do próximo mês. Ajuste o investimento.</p></div>
           <span class="chip" id="projChip">–</span>
         </header>
         <div class="fx-meta"><label class="label" for="meta">Meta de faturamento</label><div class="money"><input class="txt" id="meta" type="number" min="0" step="any" inputmode="decimal"></div></div>
@@ -1163,7 +1165,9 @@ function buildRows(){
       return `<div class="fr in">${lbl(r)}${r.in==="money"?`<div class="money">${inp}</div>`:inp}</div>`}
     return `<div class="fr${r.tot?" tot":""}">${lbl(r)}<span class="fv" id="v1-${r.k}">–</span></div>`}).join("");
   ["2","3"].forEach(c=>{
-    $("#rows"+c).innerHTML=ROWS.map(r=>r.lev&&c==="3"
+    $("#rows"+c).innerHTML=ROWS.map(r=>r.k==="inv"&&c==="2"
+      ?`<div class="fr in inv-proj"><span class="fl">${r.l}<button type="button" class="inv-meta" id="invMeta" hidden></button></span><div class="money"><input class="txt" id="invProj" type="number" min="0" step="any" inputmode="decimal" aria-label="Investimento da projeção"></div></div>`
+      :r.lev&&c==="3"
       ?`<div class="fr ctl"><span class="fl${r.opp?" lbl-opps":""}">${r.l}</span><span class="fv" id="v${c}-${r.k}">–</span><label class="lv"><select id="lev-${r.lev}" data-lev="${r.lev}" aria-label="Ajuste de ${LEVCAP[r.lev]}"></select><small>${LEVCAP[r.lev]}</small></label></div>`
       :`<div class="fr${r.tot?" tot":""}">${lbl(r)}<span class="fv" id="v${c}-${r.k}">–</span></div>`).join("");
   });
@@ -1174,6 +1178,11 @@ buildRows();
 const CALC_IDS=["inv","leads","opps","vendas","ticket","meta"];
 CALC_IDS.forEach(id=>{$("#"+id).value=S.calc[id]??""});
 $("#pqTicket").value=S.calc.ticket??"";
+/* funil 2: investimento ajustável; campo vazio volta ao valor do mês anterior */
+const setInvProj=v=>{S.calc.invProj=v;save();renderAll()};
+$("#invProj").addEventListener("input",e=>{const v=parseFloat(e.target.value);setInvProj(isFinite(v)?v:null)});
+$("#invProj").addEventListener("blur",()=>renderAll());
+$("#invMeta").addEventListener("click",e=>{setInvProj(+e.currentTarget.dataset.v)});
 $$("[data-k]").forEach(el=>{const v=S.txt[el.dataset.k];if(v!=null)el.value=v});
 for(const [n,v] of Object.entries(S.seg)){const r=[...document.getElementsByName(n)].find(x=>x.value===v);if(r)r.checked=true}
 
@@ -1266,27 +1275,34 @@ function renderCalc(m){
   $("#exChip").hidden=!S.example;
   /* funil 2 = mesmo funil do mês anterior; etiquetas mostram o gap até a meta */
   const b=base(), meta=m.meta, pj=projFunnel(b,meta), need=pj.f, o=funnel(b,S.lev,true);
-  const V1=vals(b), V3=vals(o), gapOn=meta>0&&pj.need>0;
-  const GAP={leads:[b.L,need.L,"leads"],opps:[b.O,need.O,oppName().toLowerCase()],vendas:[b.V,need.V,"vendas"]};
+  const V1=vals(b), V3=vals(o);
+  /* projeção com investimento ajustado: CPL, taxas e ticket iguais; o volume de leads acompanha a verba */
+  const adj=S.calc.invProj!=null&&b.cpl>0, invP=adj?+S.calc.invProj:b.inv;
+  const p=funnel(b,{leads:adj?invP/b.cpl/b.L-1:0,c1:0,c2:0,ticket:0},true);p.inv=invP;
+  const V2=vals(p), gapOn=meta>0&&p.R<meta*.999;
+  const invIn=$("#invProj");invIn.disabled=!(b.cpl>0);if(document.activeElement!==invIn)invIn.value=invP>0?Math.round(invP):"";
+  const bm=$("#invMeta"), invAlvo=meta>0&&b.R>0&&b.cpl>0?Math.ceil(b.inv*meta/b.R):0;
+  bm.hidden=!invAlvo||Math.abs(invAlvo-invP)<1;bm.dataset.v=invAlvo;bm.textContent=`usar ${brl(invAlvo)} (atinge a meta)`;
+  const GAP={leads:[p.L,need.L],opps:[p.O,need.O],vendas:[p.V,need.V]};
   ROWS.forEach(r=>{
     const e1=$("#v1-"+r.k);if(e1)e1.innerHTML=V1[r.k];
     let tag="";
     if(meta&&GAP[r.k]){const [h,n]=GAP[r.k];tag=gapOn?`<small class="neg">faltam ${num(Math.ceil(n-h))} p/ meta</small>`:`<small>meta coberta</small>`}
-    if(meta&&r.k==="rec")tag=gapOn?`<small class="neg">faltam ${brl(meta-b.R)} p/ meta</small>`:`<small>meta coberta</small>`;
-    $("#v2-"+r.k).innerHTML=V1[r.k]+tag;
+    if(meta&&r.k==="rec")tag=gapOn?`<small class="neg">faltam ${brl(meta-p.R)} p/ meta</small>`:`<small>meta coberta</small>`;
+    const e2=$("#v2-"+r.k);if(e2)e2.innerHTML=V2[r.k]+tag;
     $("#v3-"+r.k).innerHTML=r.k==="rec"&&!(b.R>0)?"–":r.k==="rec"
       ?V3.rec+`<small>+${pct(o.R/b.R-1)} vs. mês anterior</small>`+(meta?`<small>+${pct(o.R/meta-1)} vs. meta</small>`:"")
       :V3[r.k]+dl(V1._[r.k],V3._[r.k],LOWER.has(r.k));
   });
-  const mx=Math.max(b.L,o.L,gapOn?need.L:0,1);
-  bars("#bars1",b,mx,"b1");bars("#bars2",b,mx,"b2",gapOn?need:null);bars("#bars3",o,mx,"b3");
+  const mx=Math.max(b.L,o.L,p.L,gapOn?need.L:0,1);
+  bars("#bars1",b,mx,"b1");bars("#bars2",p,mx,"b2",gapOn?need:null);bars("#bars3",o,mx,"b3");
   const pc=$("#projChip");
   if(!meta){pc.className="chip";pc.textContent="informe a meta"}
   else if(!gapOn){pc.className="chip good";pc.textContent="meta coberta"}
-  else{pc.className="chip warn";pc.textContent=`atinge ${pct(b.R/meta,0)} da meta`}
+  else{pc.className="chip warn";pc.textContent=`atinge ${pct(p.R/meta,0)} da meta`}
   $("#kAsIs").textContent=short(b.R);
   $("#kMeta").textContent=meta?short(meta):"–";
-  $("#kMetaS").textContent=!meta?"informe a meta":gapOn?`mesmo funil: faltam ${short(meta-b.R)}`:"o funil do mês anterior já entrega";
+  $("#kMetaS").textContent=!meta?"informe a meta":adj?`com ${short(invP)} em mídia: ${gapOn?"faltam "+short(meta-p.R):"meta coberta"}`:gapOn?`mesmo funil: faltam ${short(meta-b.R)}`:"o funil do mês anterior já entrega";
   $("#kOpt").textContent=short(o.R);
   const tgt=target();
   /* super meta = receita calculada pelo funil 3 (nunca abaixo de meta + 10%) */
