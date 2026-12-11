@@ -607,6 +607,10 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
 .brandbar{display:flex;align-items:center;gap:14px;min-width:0}.brandbar__logo{height:18px;width:auto;flex:none}@media (max-width:859px){.brandbar{gap:12px}.brandbar__logo{height:18px}.brandbar .author{padding:0;border:0;gap:0}.brandbar .author span{display:none}.brandbar .author img{width:40px;height:40px}}
 .inv-meta{display:block;margin-top:3px;padding:0;border:0;background:none;font:600 11.5px var(--f-mono);color:var(--accent-ink);text-decoration:underline;cursor:pointer;text-align:left}
 .inv-meta[hidden]{display:none}
+.pj{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0}
+.pj small{font-family:var(--f-mono);font-size:11px;color:var(--good,#2E7D4F)}
+.pj small.neg{color:#C0392B}
+.pj input.auto{color:var(--ink-2);font-weight:500}
 </style>
 
 <header class="chrome">
@@ -873,10 +877,10 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
       <article class="fx" id="fx2">
         <header class="fx-h">
           <span class="fx-n">2</span>
-          <div><h3>Projeção com a meta</h3><p>O mesmo funil contra a meta do próximo mês. Ajuste o investimento.</p></div>
+          <div><h3>Projeção com a meta</h3><p>O próximo mês contra a meta. Parte do mês anterior; ajuste o que mudar.</p></div>
           <span class="chip" id="projChip">–</span>
         </header>
-        <div class="fx-meta"><label class="label" for="meta">Meta de faturamento</label><div class="money"><input class="txt" id="meta" type="number" min="0" step="any" inputmode="decimal"></div></div>
+        <div class="fx-meta"><label class="label" for="meta">Meta de faturamento</label><div class="money"><input class="txt" id="meta" type="number" min="0" step="any" inputmode="decimal"></div><button type="button" class="inv-meta" id="projReset" hidden>voltar ao mês anterior</button></div>
         <div class="fx-bars" id="bars2"></div>
         <div class="fx-rows" id="rows2"></div>
       </article>
@@ -895,11 +899,11 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
       <div class="kpi"><span class="label">Mês anterior</span><span class="v" id="kAsIs">–</span><span class="s">receita realizada</span></div>
       <div class="kpi"><span class="label">Projeção da meta</span><span class="v" id="kMeta">–</span><span class="s" id="kMetaS">–</span></div>
       <div class="kpi hot"><span class="label">GS Growth</span><span class="v" id="kOpt">–</span><span class="s" id="kOptS">–</span></div>
-      <div class="kpi"><span class="label">Incremento/mês</span><span class="v" id="kInc">–</span><span class="s">GS Growth vs. mês anterior</span></div>
+      <div class="kpi"><span class="label">Incremento/mês</span><span class="v" id="kInc">–</span><span class="s">GS Growth vs. projeção</span></div>
     </div>
     <div class="meta-bar">
       <div class="meta-track"><span class="fo" id="mtO"></span><span class="fa" id="mtA"></span><span class="goal" id="mtG" title="Meta"></span></div>
-      <div class="legend"><span><i style="background:var(--bar-base)"></i>Mês anterior</span><span><i style="background:var(--accent)"></i>GS Growth</span><span><i style="background:var(--ink);width:2px"></i>Meta</span></div>
+      <div class="legend"><span><i style="background:var(--bar-base)"></i>Projeção</span><span><i style="background:var(--accent)"></i>GS Growth</span><span><i style="background:var(--ink);width:2px"></i>Meta</span></div>
     </div>
   </div>
 </section>
@@ -914,7 +918,7 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
     <div class="rev chart-card">
       <div class="chart-head">
         <div class="chart-total"><span class="label">Receita incremental acumulada em 12 meses</span><span class="v" id="cTotal">–</span><span class="s" id="cTotalS">–</span></div>
-        <div class="legend"><span><i style="background:var(--bar-base)"></i>Receita flat (As Is)</span><span><i style="background:var(--accent)"></i>GS Growth + 5% ao mês</span></div>
+        <div class="legend"><span><i style="background:var(--bar-base)"></i>Receita flat (projeção)</span><span><i style="background:var(--accent)"></i>GS Growth + 5% ao mês</span></div>
       </div>
       <div class="chart-box" id="chartBox"><div class="tip" id="tip"></div></div>
       <div class="chart-foot">
@@ -1165,8 +1169,8 @@ function buildRows(){
       return `<div class="fr in">${lbl(r)}${r.in==="money"?`<div class="money">${inp}</div>`:inp}</div>`}
     return `<div class="fr${r.tot?" tot":""}">${lbl(r)}<span class="fv" id="v1-${r.k}">–</span></div>`}).join("");
   ["2","3"].forEach(c=>{
-    $("#rows"+c).innerHTML=ROWS.map(r=>r.k==="inv"&&c==="2"
-      ?`<div class="fr in inv-proj"><span class="fl">${r.l}<button type="button" class="inv-meta" id="invMeta" hidden></button></span><div class="money"><input class="txt" id="invProj" type="number" min="0" step="any" inputmode="decimal" aria-label="Investimento da projeção"></div></div>`
+    $("#rows"+c).innerHTML=ROWS.map(r=>r.in&&c==="2"
+      ?`<div class="fr in"><span class="fl${r.opp?" lbl-opps":""}">${r.l}${r.k==="inv"?`<button type="button" class="inv-meta" id="invMeta" hidden></button>`:""}</span><div class="pj"><div${r.in==="money"?` class="money"`:""}><input class="txt" id="${r.k}Proj" type="number" min="0" step="any" inputmode="decimal" aria-label="${r.l} da projeção"></div><small id="t2-${r.k}"></small></div></div>`
       :r.lev&&c==="3"
       ?`<div class="fr ctl"><span class="fl${r.opp?" lbl-opps":""}">${r.l}</span><span class="fv" id="v${c}-${r.k}">–</span><label class="lv"><select id="lev-${r.lev}" data-lev="${r.lev}" aria-label="Ajuste de ${LEVCAP[r.lev]}"></select><small>${LEVCAP[r.lev]}</small></label></div>`
       :`<div class="fr${r.tot?" tot":""}">${lbl(r)}<span class="fv" id="v${c}-${r.k}">–</span></div>`).join("");
@@ -1178,11 +1182,13 @@ buildRows();
 const CALC_IDS=["inv","leads","opps","vendas","ticket","meta"];
 CALC_IDS.forEach(id=>{$("#"+id).value=S.calc[id]??""});
 $("#pqTicket").value=S.calc.ticket??"";
-/* funil 2: investimento ajustável; campo vazio volta ao valor do mês anterior */
-const setInvProj=v=>{S.calc.invProj=v;save();renderAll()};
-$("#invProj").addEventListener("input",e=>{const v=parseFloat(e.target.value);setInvProj(isFinite(v)?v:null)});
-$("#invProj").addEventListener("blur",()=>renderAll());
-$("#invMeta").addEventListener("click",e=>{setInvProj(+e.currentTarget.dataset.v)});
+/* funil 2: os mesmos campos do funil 1; campo vazio volta a acompanhar o mês anterior */
+const PROJ=["inv","leads","opps","vendas","ticket"];
+PROJ.forEach(k=>{const el=$("#"+k+"Proj");
+  el.addEventListener("input",e=>{const v=parseFloat(e.target.value);S.calc[k+"Proj"]=isFinite(v)?v:null;S.levFixed=null;S.levMan={};save();renderAll()});
+  el.addEventListener("blur",()=>renderAll())});
+$("#invMeta").addEventListener("click",e=>{S.calc.invProj=+e.currentTarget.dataset.v;save();renderAll()});
+$("#projReset").addEventListener("click",()=>{PROJ.forEach(k=>delete S.calc[k+"Proj"]);S.levFixed=null;S.levMan={};save();renderAll()});
 $$("[data-k]").forEach(el=>{const v=S.txt[el.dataset.k];if(v!=null)el.value=v});
 for(const [n,v] of Object.entries(S.seg)){const r=[...document.getElementsByName(n)].find(x=>x.value===v);if(r)r.checked=true}
 
@@ -1197,12 +1203,22 @@ oppLabel();
 
 
 /* ---------- cálculo ---------- */
-/* alavancas = crescimento de cada métrica sobre o mês anterior (leads, oportunidades, vendas); ticket fixo */
+/* alavancas = crescimento de cada métrica sobre a projeção do funil 2 (leads, oportunidades, vendas); ticket fixo */
 const LEVK=["leads","opps","vendas"];
 const STEP=.005, MAXL=1.0;
-function base(){const c=S.calc, inv=+c.inv||0, L=+c.leads||0, O=+c.opps||0, V=+c.vendas||0, T=+c.ticket||0;
+/* prev() = funil 1 (realizado); base() = funil 2 (projeção), ponto de partida do funil 3, do gráfico e do ROI */
+function prev(){const c=S.calc, inv=+c.inv||0, L=+c.leads||0, O=+c.opps||0, V=+c.vendas||0, T=+c.ticket||0;
   /* LTV = vendas × ticket médio */
   return {inv,L,O,V,T,LTV:V*T||NaN,c1:L?O/L:NaN,c2:O?V/O:NaN,R:V*T,cpl:L?inv/L:NaN}}
+/* cada campo digitado no funil 2 vale; o que ficar vazio sai do anterior (verba pelo CPL, taxas e ticket do mês passado) */
+function base(){const b=prev(), val=(k,auto)=>S.calc[k+"Proj"]!=null?+S.calc[k+"Proj"]:auto, p={};
+  p.inv=val("inv",b.inv);
+  p.L=val("leads",b.cpl>0?p.inv/b.cpl:b.L);
+  p.O=val("opps",p.L*(b.c1||0));
+  p.V=val("vendas",p.O*(b.c2||0));
+  p.T=val("ticket",b.T);
+  p.c1=p.L?p.O/p.L:NaN; p.c2=p.O?p.V/p.O:NaN; p.R=p.V*p.T; p.LTV=p.V*p.T||NaN; p.cpl=p.L?p.inv/p.L:NaN;
+  return p}
 function funnel(b,l,keepInv){
   const L=b.L*(1+l.leads), c1=b.c1*(1+l.c1), c2=b.c2*(1+l.c2), T=b.T*(1+l.ticket), O=L*c1, V=O*c2, R=V*T, inv=keepInv?b.inv:b.cpl*L;
   return {inv,L,O,V,T,c1,c2,R,LTV:V*T};
@@ -1212,10 +1228,8 @@ function model(){
   const b=base(), o=funnel(b,S.lev,true);
   return {inv:b.inv,L:b.L,O:b.O,V:b.V,T:b.T,c1:b.c1,c2:b.c2,R:b.R,L2:o.L,O2:o.O,V2:o.V,T2:o.T,c12:o.c1,c22:o.c2,R2:o.R,inc:o.R-b.R,mult:mult(S.lev),meta:+S.calc.meta||0};
 }
-/* projeção: mesmas taxas, ticket e CPL do mês anterior; só o volume escala até a meta */
-function projFunnel(b,meta){const need=b.R>0&&meta?meta/b.R-1:0;return {need,f:funnel(b,{leads:need,c1:0,c2:0,ticket:0},true)}}
-/* alvo do GS Growth: meta do funil 2 + 10% (sem meta, mês anterior + 10%) */
-function target(){const b=base(), meta=+S.calc.meta||0;return (meta>0?meta:b.R)*1.10}
+/* alvo do GS Growth: meta do funil 2 + 10% (nunca abaixo da projeção + 10%) */
+function target(){const b=base(), meta=+S.calc.meta||0;return Math.max(meta,b.R||0)*1.10}
 /* Cada alavanca multiplica a receita: leads (volume), oportunidades (conversão lead→op) e vendas (conversão op→venda).
    Subir qualquer uma aumenta as etapas seguintes e a receita. O resultado segue os ajustes feitos à mão e pode passar
    da super meta, nunca ficar abaixo: alavancas não tocadas cobrem o que falta por igual; se ainda faltar, as outras
@@ -1274,15 +1288,19 @@ document.fonts&&document.fonts.ready.then(()=>alignFunnels());
 function renderCalc(m){
   $("#exChip").hidden=!S.example;
   /* funil 2 = mesmo funil do mês anterior; etiquetas mostram o gap até a meta */
-  const b=base(), meta=m.meta, pj=projFunnel(b,meta), need=pj.f, o=funnel(b,S.lev,true);
+  const b=prev(), p=base(), meta=m.meta, o=funnel(p,S.lev,true);
   const V1=vals(b), V3=vals(o);
-  /* projeção com investimento ajustado: CPL, taxas e ticket iguais; o volume de leads acompanha a verba */
-  const adj=S.calc.invProj!=null&&b.cpl>0, invP=adj?+S.calc.invProj:b.inv;
-  const p=funnel(b,{leads:adj?invP/b.cpl/b.L-1:0,c1:0,c2:0,ticket:0},true);p.inv=invP;
+  const own=k=>S.calc[k+"Proj"]!=null, adj=["inv","leads","opps","vendas","ticket"].some(own);
   const V2=vals(p), gapOn=meta>0&&p.R<meta*.999;
-  const invIn=$("#invProj");invIn.disabled=!(b.cpl>0);if(document.activeElement!==invIn)invIn.value=invP>0?Math.round(invP):"";
-  const bm=$("#invMeta"), invAlvo=meta>0&&b.R>0&&b.cpl>0?Math.ceil(b.inv*meta/b.R):0;
-  bm.hidden=!invAlvo||Math.abs(invAlvo-invP)<1;bm.dataset.v=invAlvo;bm.textContent=`usar ${brl(invAlvo)} (atinge a meta)`;
+  const falta=p.R>0?meta/p.R:0, need={L:p.L*falta,O:p.O*falta,V:p.V*falta};
+  const AUTO={inv:p.inv,leads:p.L,opps:p.O,vendas:p.V,ticket:p.T};
+  Object.entries(AUTO).forEach(([k,v])=>{const el=$("#"+k+"Proj");el.classList.toggle("auto",!own(k));
+    if(document.activeElement!==el)el.value=own(k)?S.calc[k+"Proj"]:v>0?Math.round(v*10)/10:""});
+  $("#projReset").hidden=!adj;
+  /* verba que atinge a meta: só quando o volume ainda acompanha o investimento */
+  const bm=$("#invMeta"), livre=!own("leads")&&!own("opps")&&!own("vendas")&&b.cpl>0;
+  const invAlvo=livre&&meta>0&&p.R>0&&p.inv>0?Math.ceil(p.inv*meta/p.R-1e-6):0;
+  bm.hidden=!invAlvo||Math.abs(invAlvo-p.inv)<1;bm.dataset.v=invAlvo;bm.textContent=`usar ${brl(invAlvo)} (atinge a meta)`;
   const GAP={leads:[p.L,need.L],opps:[p.O,need.O],vendas:[p.V,need.V]};
   ROWS.forEach(r=>{
     const e1=$("#v1-"+r.k);if(e1)e1.innerHTML=V1[r.k];
@@ -1290,36 +1308,37 @@ function renderCalc(m){
     if(meta&&GAP[r.k]){const [h,n]=GAP[r.k];tag=gapOn?`<small class="neg">faltam ${num(Math.ceil(n-h))} p/ meta</small>`:`<small>meta coberta</small>`}
     if(meta&&r.k==="rec")tag=gapOn?`<small class="neg">faltam ${brl(meta-p.R)} p/ meta</small>`:`<small>meta coberta</small>`;
     const e2=$("#v2-"+r.k);if(e2)e2.innerHTML=V2[r.k]+tag;
-    $("#v3-"+r.k).innerHTML=r.k==="rec"&&!(b.R>0)?"–":r.k==="rec"
-      ?V3.rec+`<small>+${pct(o.R/b.R-1)} vs. mês anterior</small>`+(meta?`<small>+${pct(o.R/meta-1)} vs. meta</small>`:"")
-      :V3[r.k]+dl(V1._[r.k],V3._[r.k],LOWER.has(r.k));
+    const t2=$("#t2-"+r.k);if(t2)t2.innerHTML=tag;
+    $("#v3-"+r.k).innerHTML=r.k==="rec"&&!(p.R>0)?"–":r.k==="rec"
+      ?V3.rec+`<small>+${pct(o.R/p.R-1)} vs. projeção</small>`+(meta?`<small>+${pct(o.R/meta-1)} vs. meta</small>`:"")
+      :V3[r.k]+dl(V2._[r.k],V3._[r.k],LOWER.has(r.k));
   });
-  const mx=Math.max(b.L,o.L,p.L,gapOn?need.L:0,1);
-  bars("#bars1",b,mx,"b1");bars("#bars2",p,mx,"b2",gapOn?need:null);bars("#bars3",o,mx,"b3");
+  const mx=Math.max(b.L,o.L,p.L,gapOn&&falta?need.L:0,1);
+  bars("#bars1",b,mx,"b1");bars("#bars2",p,mx,"b2",gapOn&&falta?need:null);bars("#bars3",o,mx,"b3");
   const pc=$("#projChip");
   if(!meta){pc.className="chip";pc.textContent="informe a meta"}
   else if(!gapOn){pc.className="chip good";pc.textContent="meta coberta"}
   else{pc.className="chip warn";pc.textContent=`atinge ${pct(p.R/meta,0)} da meta`}
   $("#kAsIs").textContent=short(b.R);
   $("#kMeta").textContent=meta?short(meta):"–";
-  $("#kMetaS").textContent=!meta?"informe a meta":adj?`com ${short(invP)} em mídia: ${gapOn?"faltam "+short(meta-p.R):"meta coberta"}`:gapOn?`mesmo funil: faltam ${short(meta-b.R)}`:"o funil do mês anterior já entrega";
+  $("#kMetaS").textContent=!meta?"informe a meta":adj?`projeção de ${short(p.R)}: ${gapOn?"faltam "+short(meta-p.R):"meta coberta"}`:gapOn?`mesmo funil: faltam ${short(meta-p.R)}`:"o funil do mês anterior já entrega";
   $("#kOpt").textContent=short(o.R);
   const tgt=target();
   /* super meta = receita calculada pelo funil 3 (nunca abaixo de meta + 10%) */
   $("#superMeta").textContent=isFinite(o.R)&&o.R>0?brl(o.R):"–";
-  $("#superMetaS").textContent=`+${pct(o.R/(meta||b.R)-1)} vs. ${meta?"meta":"mês anterior"}`;
-  $("#kOptS").textContent=`+${pct(o.R/(meta||b.R)-1,0)} sobre a ${meta?"meta":"receita"} · super meta ${short(tgt)}`;
-  $("#kInc").textContent=short(o.R-b.R);
+  $("#superMetaS").textContent=`+${pct(o.R/(meta||p.R)-1)} vs. ${meta?"meta":"projeção"}`;
+  $("#kOptS").textContent=`+${pct(o.R/(meta||p.R)-1,0)} sobre a ${meta?"meta":"projeção"} · super meta ${short(tgt)}`;
+  $("#kInc").textContent=short(o.R-p.R);
   /* badge: incremento mensal da super meta e incremento acumulado em 12 meses (mesma conta do gráfico: parte da receita otimizada e cresce +5% ao mês) */
-  hasData=b.R>0;if(cur!=null&&secs[cur])$("#goalBadge").hidden=+secs[cur].dataset.g<5||!hasData;
-  $("#gbV").textContent=`+${short(o.R-b.R)}`;
-  $("#gbY").textContent=`+${short(proj12(b.R,o.R).reduce((a,d)=>a+d.inc,0))}`;
-  const top=Math.max(meta,o.R,b.R)*1.08||1;
-  $("#mtA").style.width=(b.R/top*100)+"%";
+  hasData=p.R>0;if(cur!=null&&secs[cur])$("#goalBadge").hidden=+secs[cur].dataset.g<5||!hasData;
+  $("#gbV").textContent=`+${short(o.R-p.R)}`;
+  $("#gbY").textContent=`+${short(proj12(p.R,o.R).reduce((a,d)=>a+d.inc,0))}`;
+  const top=Math.max(meta,o.R,p.R)*1.08||1;
+  $("#mtA").style.width=(p.R/top*100)+"%";
   $("#mtO").style.width=(o.R/top*100)+"%";
   $("#mtG").hidden=!meta;$("#mtG").style.left=(meta/top*100)+"%";
   const chip=$("#levChip");
-  if(o.R>=tgt*.999){chip.className="chip good";chip.textContent=`+${pct(o.R/b.R-1)} vs. mês anterior`}
+  if(o.R>=tgt*.999){chip.className="chip good";chip.textContent=`+${pct(o.R/p.R-1)} vs. projeção`}
   else{chip.className="chip warn";chip.textContent=`faltam ${short(tgt-o.R)}`}
   alignFunnels();
 }
@@ -1328,7 +1347,7 @@ function renderCalc(m){
 const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 let chartAnimated=false;
 function niceStep(raw){const p=Math.pow(10,Math.floor(Math.log10(raw)));const f=raw/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
-/* projeção 12 meses: flat = receita realizada (As Is); com GS Growth o mês 1 parte da receita otimizada (funil 3) e cresce +5% ao mês */
+/* projeção 12 meses: flat = receita projetada (funil 2); com GS Growth o mês 1 parte da receita otimizada (funil 3) e cresce +5% ao mês */
 function proj12(base,opt){const now=new Date(),start=opt>0?opt:base;
   return Array.from({length:12},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()+i+1,1);return{lb:MES[d.getMonth()]+"/"+String(d.getFullYear()).slice(2),base,inc:Math.max(0,start*Math.pow(1.05,i)-base)}})}
 function renderChart(m){
@@ -1340,7 +1359,7 @@ function renderChart(m){
   $("#cFlat").textContent=short(flat);
   $("#cGrow").textContent=short(flat+totInc);
   $("#cM12").textContent=short(last);
-  $("#cM12S").textContent=base>0?`+${pct(last/base-1,0)} sobre a receita atual`:"";
+  $("#cM12S").textContent=base>0?`+${pct(last/base-1,0)} sobre a projeção`:"";
   const W=960,H=360,ml=72,mr=16,mt=28,mb=36,iw=W-ml-mr,ih=H-mt-mb;
   const max=last||1, st=niceStep(max/4), ymax=Math.ceil(max/st)*st;
   const y=v=>mt+ih-(v/ymax)*ih, band=iw/12, bw=Math.min(44,band*.56);
@@ -1464,7 +1483,7 @@ function renderInv(){
   const mx=Math.max(m.L2,1);
   $("#objFunil").innerHTML=rows.map(([n,v,a,f],i)=>{
     const w=i<3?Math.max(4,Math.sqrt(v/mx)*100):100;
-    return `<div class="of-row"><span>${n}</span><div class="bar"><i style="width:${isFinite(w)?w:0}%;opacity:${i===3?1:.45+i*.18}"></i></div><span class="val">${f(v)}<small>${a?`+${pct(v/a-1)} vs. hoje`:""}</small></span></div>`}).join("");
+    return `<div class="of-row"><span>${n}</span><div class="bar"><i style="width:${isFinite(w)?w:0}%;opacity:${i===3?1:.45+i*.18}"></i></div><span class="val">${f(v)}<small>${a?`+${pct(v/a-1)} vs. projeção`:""}</small></span></div>`}).join("");
   /* ROI em 30 dias = receita incremental do mês ÷ investimento */
   const rx=v=>isFinite(v)&&v>0?v.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+"x":"–";
   $("#roi1").textContent=rx(m.inc/PRICE);$("#roi1s").textContent=m.inc>0?`${short(m.inc)} de receita incremental`:"preencha a calculadora";
