@@ -823,7 +823,7 @@ td small{color:var(--ink-3);font-weight:400;font-size:12px;margin-left:6px}
         </div>
         <div class="qbox">
           <h3><span class="n">D</span>Garantia de vendas</h3>
-          <div class="field"><span class="label" id="qMidia">Consegue investir 7% da meta de receita em mídia por mês?</span><div class="seg" data-name="gMidiaMeta"></div></div>
+          <div class="field"><span class="label" id="qMidia">Consegue investir 10% da meta de receita em mídia por mês?</span><div class="seg" data-name="gMidiaMeta"></div></div>
           <div class="row2">
             <div class="field"><span class="label">Tem closer comercial?</span><div class="seg" data-name="gCloser"></div></div>
             <div class="field"><span class="label">Compromete-se com conteúdo e outras execuções?</span><div class="seg" data-name="gComp"></div></div>
@@ -1405,12 +1405,12 @@ function orcamento(){
     mensal:sel.some(id=>OPERACAO.includes(id)),
     garantia:PLANOS.growth.itens.every(id=>sel.includes(id))};
 }
-/* mídia mínima da garantia: 7% da meta de receita */
-const midiaMinima=()=>(+S.calc.meta||0)*.07;
+/* mídia mínima da garantia: 10% da meta de receita */
+const midiaMinima=()=>(+S.calc.meta||0)*.10;
 /* requisitos da garantia, respondidos na pré-qualificação (true = atende, false = não atende, undefined = confirmar) */
 function requisitos(){
   const g=S.seg, r=v=>v?v==="Sim":undefined, min=midiaMinima();
-  return [[min?`Mídia paga a partir de ${brl(min)} por mês (7% da meta de receita)`:"Mídia paga de 7% da meta de receita (informe a meta na calculadora)",min?r(g.gMidiaMeta):undefined],
+  return [[min?`Mídia paga a partir de ${brl(min)} por mês (10% da meta de receita)`:"Mídia paga de 10% da meta de receita (informe a meta na calculadora)",min?r(g.gMidiaMeta):undefined],
     ["CRM implementado",g.crm==="Sim"?true:undefined],
     ["Closer comercial",r(g.gCloser)],
     ["Comprometimento com a produção de conteúdo e outras execuções",r(g.gComp)]];
@@ -1435,7 +1435,7 @@ function renderPlano(){
   if(foco){const c=$(`#entregas [data-item="${foco}"]`);c&&c.focus({preventScroll:true})}
   $("#garantia").hidden=!p.garantia;
   const min=midiaMinima();
-  $("#qMidia").textContent=min?`Consegue investir ${brl(min)} em mídia por mês? (7% da meta)`:"Consegue investir 7% da meta de receita em mídia por mês?";
+  $("#qMidia").textContent=min?`Consegue investir ${brl(min)} em mídia por mês? (10% da meta)`:"Consegue investir 10% da meta de receita em mídia por mês?";
   const selo=$("#seloFunil");
   selo.hidden=!p.garantia;
   selo.className="selo-funil"+(p.k==="scale"?" selo-funil--scale":"");
